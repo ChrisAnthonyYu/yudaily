@@ -1,0 +1,119 @@
+{
+  "level": 4,
+  "title": "HSK 4 — Conversations",
+  "units": [
+    {
+      "id": "hsk4-u1",
+      "title": "Sharing Opinions",
+      "description": "Agree, disagree politely, and explain your reasoning.",
+      "vocab": [
+        {
+          "id": "h4-renwei",
+          "hanzi": "认为",
+          "pinyin": "rèn wéi",
+          "tones": [4, 2],
+          "meaning": "to think / consider",
+          "audio": "/audio/hsk4/h4-renwei.mp3",
+          "example": {
+            "hanzi": "我认为这个办法更有效。",
+            "pinyin": "Wǒ rènwéi zhège bànfǎ gèng yǒuxiào.",
+            "meaning": "I think this method is more effective.",
+            "audio": "/audio/hsk4/s4-renwei.mp3"
+          }
+        },
+        {
+          "id": "h4-jishi",
+          "hanzi": "即使",
+          "pinyin": "jí shǐ",
+          "tones": [2, 3],
+          "meaning": "even if",
+          "audio": "/audio/hsk4/h4-jishi.mp3",
+          "example": {
+            "hanzi": "即使很忙，我也会坚持练习。",
+            "pinyin": "Jíshǐ hěn máng, wǒ yě huì jiānchí liànxí.",
+            "meaning": "Even if I'm busy, I'll keep practicing.",
+            "audio": "/audio/hsk4/s4-jishi.mp3"
+          }
+        },
+        {
+          "id": "h4-jingyan",
+          "hanzi": "经验",
+          "pinyin": "jīng yàn",
+          "tones": [1, 4],
+          "meaning": "experience",
+          "audio": "/audio/hsk4/h4-jingyan.mp3",
+          "example": {
+            "hanzi": "他在这个领域有丰富的经验。",
+            "pinyin": "Tā zài zhège lǐngyù yǒu fēngfù de jīngyàn.",
+            "meaning": "He has rich experience in this field.",
+            "audio": "/audio/hsk4/s4-jingyan.mp3"
+          }
+        },
+        {
+          "id": "h4-xiguan",
+          "hanzi": "习惯",
+          "pinyin": "xí guàn",
+          "tones": [2, 4],
+          "meaning": "habit / to be used to",
+          "audio": "/audio/hsk4/h4-xiguan.mp3",
+          "example": {
+            "hanzi": "每天阅读是一个好习惯。",
+            "pinyin": "Měitiān yuèdú shì yígè hǎo xíguàn.",
+            "meaning": "Reading every day is a good habit.",
+            "audio": "/audio/hsk4/s4-xiguan.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p4-renwei",
+          "template": "我认为 [Viewpoint]。",
+          "pinyin": "Wǒ rènwéi [Viewpoint].",
+          "meaning": "I think that [Viewpoint].",
+          "swaps": ["每天练习很重要", "这个方法很不错", "我们可以先试试"]
+        },
+        {
+          "id": "p4-jishi",
+          "template": "即使 [Challenge]，我也 [Action]。",
+          "pinyin": "Jíshǐ [Challenge], wǒ yě [Action].",
+          "meaning": "Even if [Challenge], I still [Action].",
+          "swaps": ["时间很少", "工作很忙", "遇到困难"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "你觉得学中文最重要的方法是什么？",
+          "pinyin": "Nǐ juéde xué Zhōngwén zuì zhòngyào de fāngfǎ shì shénme?",
+          "meaning": "What do you think is the most important way to learn Chinese?",
+          "audio": "/audio/hsk4/d4-u1-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "我认为养成每天开口说的习惯很关键。",
+          "pinyin": "Wǒ rènwéi yǎngchéng měitiān kāikǒu shuō de xíguàn hěn guānjiàn.",
+          "meaning": "I think building a habit of speaking aloud daily is key.",
+          "audio": "/audio/hsk4/d4-u1-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "即使只有十分钟也有用吗？",
+          "pinyin": "Jíshǐ zhǐyǒu shí fēnzhōng yě yǒuyòng ma?",
+          "meaning": "Is it still useful even if I only have ten minutes?",
+          "audio": "/audio/hsk4/d4-u1-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "当然，根据我的经验，坚持最重要。",
+          "pinyin": "Dāngrán, gēnjù wǒ de jīngyàn, jiānchí zuì zhòngyào.",
+          "meaning": "Of course, in my experience consistency matters most.",
+          "audio": "/audio/hsk4/d4-u1-4.mp3"
+        }
+      ]
+    }
+  ]
+}

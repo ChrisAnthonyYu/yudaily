@@ -1,0 +1,232 @@
+{
+  "level": 2,
+  "title": "HSK 2 — Everyday Life",
+  "units": [
+    {
+      "id": "hsk2-u1",
+      "title": "Daily Routines",
+      "description": "Talk about your morning, work, and everyday schedule.",
+      "vocab": [
+        {
+          "id": "h2-qichuang",
+          "hanzi": "起床",
+          "pinyin": "qǐ chuáng",
+          "tones": [3, 2],
+          "meaning": "to get up / get out of bed",
+          "audio": "/audio/hsk2/h2-qichuang.mp3",
+          "example": {
+            "hanzi": "我每天七点起床。",
+            "pinyin": "Wǒ měitiān qī diǎn qǐchuáng.",
+            "meaning": "I get up at seven every day.",
+            "audio": "/audio/hsk2/s2-qichuang.mp3"
+          }
+        },
+        {
+          "id": "h2-shangban",
+          "hanzi": "上班",
+          "pinyin": "shàng bān",
+          "tones": [4, 1],
+          "meaning": "to go to work",
+          "audio": "/audio/hsk2/h2-shangban.mp3",
+          "example": {
+            "hanzi": "你几点去上班？",
+            "pinyin": "Nǐ jǐ diǎn qù shàngbān?",
+            "meaning": "What time do you go to work?",
+            "audio": "/audio/hsk2/s2-shangban.mp3"
+          }
+        },
+        {
+          "id": "h2-xiuxi",
+          "hanzi": "休息",
+          "pinyin": "xiū xi",
+          "tones": [1, 5],
+          "meaning": "to rest / take a break",
+          "audio": "/audio/hsk2/h2-xiuxi.mp3",
+          "example": {
+            "hanzi": "你累了，休息一下吧。",
+            "pinyin": "Nǐ lèi le, xiūxi yíxià ba.",
+            "meaning": "You're tired, take a short rest.",
+            "audio": "/audio/hsk2/s2-xiuxi.mp3"
+          }
+        },
+        {
+          "id": "h2-yundong",
+          "hanzi": "运动",
+          "pinyin": "yùn dòng",
+          "tones": [4, 4],
+          "meaning": "to exercise / sports",
+          "audio": "/audio/hsk2/h2-yundong.mp3",
+          "example": {
+            "hanzi": "我周末喜欢运动。",
+            "pinyin": "Wǒ zhōumò xǐhuan yùndòng.",
+            "meaning": "I like exercising on weekends.",
+            "audio": "/audio/hsk2/s2-yundong.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p2-meitian",
+          "template": "我每天 [Time] [Action]。",
+          "pinyin": "Wǒ měitiān [Time] [Action].",
+          "meaning": "Every day at [Time] I [Action].",
+          "swaps": ["七点起床", "九点上班", "晚上运动"]
+        },
+        {
+          "id": "p2-yixia",
+          "template": "我们 [Verb] 一下吧。",
+          "pinyin": "Wǒmen [Verb] yíxià ba.",
+          "meaning": "Let's [Verb] for a bit.",
+          "swaps": ["休息", "运动", "聊聊"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "你每天几点起床？",
+          "pinyin": "Nǐ měitiān jǐ diǎn qǐchuáng?",
+          "meaning": "What time do you get up every day?",
+          "audio": "/audio/hsk2/d2-u1-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "我七点起床，九点上班。",
+          "pinyin": "Wǒ qī diǎn qǐchuáng, jiǔ diǎn shàngbān.",
+          "meaning": "I get up at seven and start work at nine.",
+          "audio": "/audio/hsk2/d2-u1-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "你下班以后做什么？",
+          "pinyin": "Nǐ xiàbān yǐhòu zuò shénme?",
+          "meaning": "What do you do after work?",
+          "audio": "/audio/hsk2/d2-u1-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "有时候运动，有时候在家休息。",
+          "pinyin": "Yǒushíhou yùndòng, yǒushíhou zài jiā xiūxi.",
+          "meaning": "Sometimes I exercise, and sometimes I rest at home.",
+          "audio": "/audio/hsk2/d2-u1-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u2",
+      "title": "Shopping & Prices",
+      "description": "Ask prices, compare items, and buy everyday things.",
+      "vocab": [
+        {
+          "id": "h2-pianyi",
+          "hanzi": "便宜",
+          "pinyin": "pián yi",
+          "tones": [2, 5],
+          "meaning": "cheap / inexpensive",
+          "audio": "/audio/hsk2/h2-pianyi.mp3",
+          "example": {
+            "hanzi": "这件衣服很便宜。",
+            "pinyin": "Zhè jiàn yīfu hěn piányi.",
+            "meaning": "This piece of clothing is very cheap.",
+            "audio": "/audio/hsk2/s2-pianyi.mp3"
+          }
+        },
+        {
+          "id": "h2-haochi",
+          "hanzi": "好吃",
+          "pinyin": "hǎo chī",
+          "tones": [3, 1],
+          "meaning": "delicious",
+          "audio": "/audio/hsk2/h2-haochi.mp3",
+          "example": {
+            "hanzi": "这家店的包子很好吃。",
+            "pinyin": "Zhè jiā diàn de bāozi hěn hǎochī.",
+            "meaning": "The steamed buns at this shop are delicious.",
+            "audio": "/audio/hsk2/s2-haochi.mp3"
+          }
+        },
+        {
+          "id": "h2-shuiguo",
+          "hanzi": "水果",
+          "pinyin": "shuǐ guǒ",
+          "tones": [3, 3],
+          "meaning": "fruit",
+          "audio": "/audio/hsk2/h2-shuiguo.mp3",
+          "example": {
+            "hanzi": "我想买一些水果。",
+            "pinyin": "Wǒ xiǎng mǎi yìxiē shuǐguǒ.",
+            "meaning": "I want to buy some fruit.",
+            "audio": "/audio/hsk2/s2-shuiguo.mp3"
+          }
+        },
+        {
+          "id": "h2-kaishi",
+          "hanzi": "开始",
+          "pinyin": "kāi shǐ",
+          "tones": [1, 3],
+          "meaning": "to start / begin",
+          "audio": "/audio/hsk2/h2-kaishi.mp3",
+          "example": {
+            "hanzi": "我们现在开始吧。",
+            "pinyin": "Wǒmen xiànzài kāishǐ ba.",
+            "meaning": "Let's start now.",
+            "audio": "/audio/hsk2/s2-kaishi.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p2-bi",
+          "template": "这个比那个 [Adjective]。",
+          "pinyin": "Zhège bǐ nàge [Adjective].",
+          "meaning": "This one is more [Adjective] than that one.",
+          "swaps": ["便宜", "好吃", "大一点"]
+        },
+        {
+          "id": "p2-xiangmai",
+          "template": "我想买一些 [Item]。",
+          "pinyin": "Wǒ xiǎng mǎi yìxiē [Item].",
+          "meaning": "I would like to buy some [Item].",
+          "swaps": ["水果", "衣服", "茶"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "你好，这些水果多少钱一斤？",
+          "pinyin": "Nǐ hǎo, zhèxiē shuǐguǒ duōshao qián yì jīn?",
+          "meaning": "Hello, how much are these fruits per half-kilo?",
+          "audio": "/audio/hsk2/d2-u2-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "苹果很便宜，十块钱一斤。",
+          "pinyin": "Píngguǒ hěn piányi, shí kuài qián yì jīn.",
+          "meaning": "The apples are cheap, ten yuan per half-kilo.",
+          "audio": "/audio/hsk2/d2-u2-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "那我买两斤，再买一点包子。",
+          "pinyin": "Nà wǒ mǎi liǎng jīn, zài mǎi yìdiǎn bāozi.",
+          "meaning": "Then I'll buy one kilo, and also some steamed buns.",
+          "audio": "/audio/hsk2/d2-u2-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "好的，我们的包子特别好吃！",
+          "pinyin": "Hǎo de, wǒmen de bāozi tèbié hǎochī!",
+          "meaning": "Sure, our steamed buns are especially delicious!",
+          "audio": "/audio/hsk2/d2-u2-4.mp3"
+        }
+      ]
+    }
+  ]
+}

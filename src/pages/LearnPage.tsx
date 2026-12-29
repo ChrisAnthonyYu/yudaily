@@ -119,55 +119,58 @@ export function LearnPage({
       )}
 
       {/* Topic Units Grid */}
-      {currentLevel.level === 1 ? (
+      {levelCurriculum && levelCurriculum.units.length > 0 ? (
         <section className="space-y-3">
           <div className="flex items-center justify-between px-1">
             <h2 className="text-sm font-semibold text-[var(--text-primary)] tracking-tight">
-              Starter Topic Units
+              {currentLevel.label} Topic Units
             </h2>
             <span className="text-xs text-[var(--text-muted)]">Tap any unit to start</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {HSK1_UNIT_PREVIEWS.map((unit) => {
-              const realUnit = levelCurriculum?.units.find((u) => u.id === unit.id);
-              const isCompleted = completedUnitIds.includes(unit.id);
-              const metaLabel = realUnit
-                ? `${realUnit.vocab.length} words · ${realUnit.patterns.length} patterns · ${realUnit.dialogue.length}-line dialogue`
-                : 'Listen · Pattern · Dialogue · Check';
+            {levelCurriculum.units.map((realUnit, idx) => {
+              const preview = HSK1_UNIT_PREVIEWS.find((p) => p.id === realUnit.id);
+              const firstVocab = realUnit.vocab[0];
+              const hanziTag = preview?.hanziTag ?? firstVocab?.hanzi ?? currentLevel.label;
+              const pinyinTag = preview?.pinyinTag ?? firstVocab?.pinyin ?? '';
+              const tagTones = preview?.tagTones ?? firstVocab?.tones ?? [];
+              const durationLabel = preview?.durationLabel ?? '5–7 min';
+              const isCompleted = completedUnitIds.includes(realUnit.id);
+              const metaLabel = `${realUnit.vocab.length} words · ${realUnit.patterns.length} patterns · ${realUnit.dialogue.length}-line dialogue`;
 
               return (
                 <button
-                  key={unit.id}
+                  key={realUnit.id}
                   type="button"
-                  onClick={() => realUnit && onStartUnit(realUnit)}
+                  onClick={() => onStartUnit(realUnit)}
                   className="surface-card rounded-3xl p-5 flex flex-col justify-between gap-4 text-left transition-all hover:border-[var(--accent)] cursor-pointer"
                 >
                   <div className="flex items-start justify-between gap-4 w-full">
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
-                          Unit {unit.order}
+                          Unit {idx + 1}
                         </span>
                         <span className="text-[var(--text-muted)]">·</span>
                         <span className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)]">
                           <Clock className="w-3.5 h-3.5" />
-                          {unit.durationLabel}
+                          {durationLabel}
                         </span>
                       </div>
                       <h3 className="text-[17px] font-semibold text-[var(--text-primary)]">
-                        {unit.title}
+                        {realUnit.title}
                       </h3>
                       <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                        {unit.description}
+                        {realUnit.description}
                       </p>
                     </div>
 
                     <div className="shrink-0 rounded-2xl bg-[var(--bg-surface-muted)] px-3.5 py-2.5 text-center">
                       <ToneText
-                        hanzi={unit.hanziTag}
-                        pinyin={unit.pinyinTag}
-                        tones={unit.tagTones}
+                        hanzi={hanziTag}
+                        pinyin={pinyinTag}
+                        tones={tagTones}
                         showToneColors={settings.showToneColors}
                         showPinyin={settings.showPinyin}
                         hanziClassName="text-xl font-semibold text-[var(--text-primary)]"

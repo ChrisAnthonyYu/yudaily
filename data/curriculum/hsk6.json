@@ -1,0 +1,119 @@
+{
+  "level": 6,
+  "title": "HSK 6 — Nuance & Flow",
+  "units": [
+    {
+      "id": "hsk6-u1",
+      "title": "Culture & Perspective",
+      "description": "Express subtle viewpoints, trends, and cultural contrasts naturally.",
+      "vocab": [
+        {
+          "id": "h6-qushi",
+          "hanzi": "趋势",
+          "pinyin": "qū shì",
+          "tones": [1, 4],
+          "meaning": "trend / tendency",
+          "audio": "/audio/hsk6/h6-qushi.mp3",
+          "example": {
+            "hanzi": "远程办公正成为一种新趋势。",
+            "pinyin": "Yuǎnchéng bàngōng zhèng chéngwéi yì zhǒng xīn qūshì.",
+            "meaning": "Remote work is becoming a new trend.",
+            "audio": "/audio/hsk6/s6-qushi.mp3"
+          }
+        },
+        {
+          "id": "h6-pingheng",
+          "hanzi": "平衡",
+          "pinyin": "píng héng",
+          "tones": [2, 2],
+          "meaning": "balance",
+          "audio": "/audio/hsk6/h6-pingheng.mp3",
+          "example": {
+            "hanzi": "工作与生活的平衡越来越受重视。",
+            "pinyin": "Gōngzuò yǔ shēnghuó de pínghéng yuèláiyuè shòu zhòngshì.",
+            "meaning": "Work-life balance is increasingly valued.",
+            "audio": "/audio/hsk6/s6-pingheng.mp3"
+          }
+        },
+        {
+          "id": "h6-ronghe",
+          "hanzi": "融合",
+          "pinyin": "róng hé",
+          "tones": [2, 2],
+          "meaning": "to blend / integrate",
+          "audio": "/audio/hsk6/h6-ronghe.mp3",
+          "example": {
+            "hanzi": "这座城市融合了传统与现代文化。",
+            "pinyin": "Zhè zuò chéngshì rónghé le chuántǒng yǔ xiàndài wénhuà.",
+            "meaning": "This city blends traditional and modern culture.",
+            "audio": "/audio/hsk6/s6-ronghe.mp3"
+          }
+        },
+        {
+          "id": "h6-dute",
+          "hanzi": "独特",
+          "pinyin": "dú tè",
+          "tones": [2, 4],
+          "meaning": "unique / distinctive",
+          "audio": "/audio/hsk6/h6-dute.mp3",
+          "example": {
+            "hanzi": "每种方言都有其独特的魅力。",
+            "pinyin": "Měi zhǒng fāngyán dōu yǒu qí dútè de mèilì.",
+            "meaning": "Every dialect has its own unique charm.",
+            "audio": "/audio/hsk6/s6-dute.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p6-yuelaiyue",
+          "template": "[Topic] 越来越受重视。",
+          "pinyin": "[Topic] yuèláiyuè shòu zhòngshì.",
+          "meaning": "[Topic] is receiving more and more attention.",
+          "swaps": ["工作与生活的平衡", "心理健康", "传统文化保护"]
+        },
+        {
+          "id": "p6-ronghe",
+          "template": "这里融合了 [A] 与 [B]。",
+          "pinyin": "Zhèlǐ rónghé le [A] yǔ [B].",
+          "meaning": "Here [A] and [B] are blended together.",
+          "swaps": ["传统与现代", "东方与西方", "艺术与科技"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "你觉得现在的城市生活有哪些新趋势？",
+          "pinyin": "Nǐ juéde xiànzài de chéngshì shēnghuó yǒu nǎxiē xīn qūshì?",
+          "meaning": "What new trends do you see in modern city life?",
+          "audio": "/audio/hsk6/d6-u1-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "我觉得大家更追求工作与生活的平衡了。",
+          "pinyin": "Wǒ juéde dàjiā gèng zhuīqiú gōngzuò yǔ shēnghuó de pínghéng le.",
+          "meaning": "I think people are pursuing work-life balance more.",
+          "audio": "/audio/hsk6/d6-u1-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "确实，很多社区空间也融合了书店和咖啡馆。",
+          "pinyin": "Quèshí, hěnduō shèqū kōngjiān yě rónghé le shūdiàn hé kāfēiguǎn.",
+          "meaning": "Indeed, many community spaces blend bookstores and cafés.",
+          "audio": "/audio/hsk6/d6-u1-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "这种氛围挺独特的，让人感觉很放松。",
+          "pinyin": "Zhè zhǒng fēnwéi tǐng dútè de, ràng rén gǎnjué hěn fàngsōng.",
+          "meaning": "That vibe is quite unique and very relaxing.",
+          "audio": "/audio/hsk6/d6-u1-4.mp3"
+        }
+      ]
+    }
+  ]
+}

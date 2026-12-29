@@ -1,0 +1,119 @@
+{
+  "level": 9,
+  "title": "HSK 9 — Mastery",
+  "units": [
+    {
+      "id": "hsk9-u1",
+      "title": "Idioms & Rhetoric",
+      "description": "Elevate spoken Mandarin with natural four-character idioms and poise.",
+      "vocab": [
+        {
+          "id": "h9-xunxu",
+          "hanzi": "循序渐进",
+          "pinyin": "xún xù jiàn jìn",
+          "tones": [2, 4, 4, 4],
+          "meaning": "step by step / gradual progress",
+          "audio": "/audio/hsk9/h9-xunxu.mp3",
+          "example": {
+            "hanzi": "学习任何语言都讲究循序渐进。",
+            "pinyin": "Xuéxí rènhé yǔyán dōu jiǎngjiu xúnxù-jiànjìn.",
+            "meaning": "Learning any language relies on steady, step-by-step progress.",
+            "audio": "/audio/hsk9/s9-xunxu.mp3"
+          }
+        },
+        {
+          "id": "h9-qianyimo",
+          "hanzi": "潜移默化",
+          "pinyin": "qián yí mò huà",
+          "tones": [2, 2, 4, 4],
+          "meaning": "subtle, imperceptible influence",
+          "audio": "/audio/hsk9/h9-qianyimo.mp3",
+          "example": {
+            "hanzi": "日常浸润会带来潜移默化的进步。",
+            "pinyin": "Rìcháng jìnrùn huì dàilái qiányí-mòhuà de jìnbù.",
+            "meaning": "Daily immersion brings subtle, steady improvement.",
+            "audio": "/audio/hsk9/s9-qianyimo.mp3"
+          }
+        },
+        {
+          "id": "h9-juyifansan",
+          "hanzi": "举一反三",
+          "pinyin": "jǔ yī fǎn sān",
+          "tones": [3, 1, 3, 1],
+          "meaning": "draw inferences from one example",
+          "audio": "/audio/hsk9/h9-juyifansan.mp3",
+          "example": {
+            "hanzi": "掌握句型后就能举一反三地表达。",
+            "pinyin": "Zhǎngwò jùxíng hòu jiù néng jǔyī-fǎnsān de biǎodá.",
+            "meaning": "Once you master a pattern, you can generalize it freely.",
+            "audio": "/audio/hsk9/s9-juyifansan.mp3"
+          }
+        },
+        {
+          "id": "h9-yishuhuyu",
+          "hanzi": "润物无声",
+          "pinyin": "rùn wù wú shēng",
+          "tones": [4, 4, 2, 1],
+          "meaning": "gentle, quiet nourishment",
+          "audio": "/audio/hsk9/h9-runwu.mp3",
+          "example": {
+            "hanzi": "好的陪伴如同春雨，润物无声。",
+            "pinyin": "Hǎo de péibàn rútóng chūnyǔ, rùnwù-wúshēng.",
+            "meaning": "Good companionship is like spring rain, quietly nourishing.",
+            "audio": "/audio/hsk9/s9-runwu.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p9-jiangjiu",
+          "template": "[Endeavor] 最讲究循序渐进。",
+          "pinyin": "[Endeavor] zuì jiǎngjiu xúnxù-jiànjìn.",
+          "meaning": "[Endeavor] above all values steady, step-by-step progress.",
+          "swaps": ["学习语言", "打磨产品", "培养习惯"]
+        },
+        {
+          "id": "p9-juyi",
+          "template": "理解原理之后就能举一反三。",
+          "pinyin": "Lǐjiě yuánlǐ zhīhòu jiù néng jǔyī-fǎnsān.",
+          "meaning": "Once you grasp the principle, you can apply it broadly.",
+          "swaps": ["句型", "规律", "方法"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "你是怎么把中文说得这么自然的？",
+          "pinyin": "Nǐ shì zěnme bǎ Zhōngwén shuō de zhème zìrán de?",
+          "meaning": "How did you learn to speak Chinese so naturally?",
+          "audio": "/audio/hsk9/d9-u1-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "其实没什么捷径，关键是循序渐进。",
+          "pinyin": "Qíshí méishénme jiéjìng, guānjiàn shì xúnxù-jiànjìn.",
+          "meaning": "There's really no shortcut; the key is steady progress.",
+          "audio": "/audio/hsk9/d9-u1-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "每天听一点、说一点，久而久之潜移默化。",
+          "pinyin": "Měitiān tīng yìdiǎn, shuō yìdiǎn, jiǔ'ér-jiǔzhī qiányí-mòhuà.",
+          "meaning": "Listening and speaking a little each day shapes you quietly.",
+          "audio": "/audio/hsk9/d9-u1-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "正是如此，再加上举一反三，表达就会越发地道。",
+          "pinyin": "Zhèngshì rúcǐ, zài jiāshàng jǔyī-fǎnsān, biǎodá jiù huì yuèfā dìdao.",
+          "meaning": "Exactly—plus generalizing what you learn makes speech truly idiomatic.",
+          "audio": "/audio/hsk9/d9-u1-4.mp3"
+        }
+      ]
+    }
+  ]
+}

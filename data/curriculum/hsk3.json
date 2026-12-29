@@ -1,0 +1,232 @@
+{
+  "level": 3,
+  "title": "HSK 3 — Confident Travel",
+  "units": [
+    {
+      "id": "hsk3-u1",
+      "title": "Trains & Flights",
+      "description": "Book tickets, check schedules, and handle travel plans.",
+      "vocab": [
+        {
+          "id": "h3-ditie",
+          "hanzi": "地铁",
+          "pinyin": "dì tiě",
+          "tones": [4, 3],
+          "meaning": "subway / metro",
+          "audio": "/audio/hsk3/h3-ditie.mp3",
+          "example": {
+            "hanzi": "坐地铁去机场很方便。",
+            "pinyin": "Zuò dìtiě qù jīchǎng hěn fāngbiàn.",
+            "meaning": "Taking the subway to the airport is convenient.",
+            "audio": "/audio/hsk3/s3-ditie.mp3"
+          }
+        },
+        {
+          "id": "h3-fangbian",
+          "hanzi": "方便",
+          "pinyin": "fāng biàn",
+          "tones": [1, 4],
+          "meaning": "convenient",
+          "audio": "/audio/hsk3/h3-fangbian.mp3",
+          "example": {
+            "hanzi": "这里买东西非常方便。",
+            "pinyin": "Zhèlǐ mǎi dōngxi fēicháng fāngbiàn.",
+            "meaning": "Shopping here is very convenient.",
+            "audio": "/audio/hsk3/s3-fangbian.mp3"
+          }
+        },
+        {
+          "id": "h3-huzhao",
+          "hanzi": "护照",
+          "pinyin": "hù zhào",
+          "tones": [4, 4],
+          "meaning": "passport",
+          "audio": "/audio/hsk3/h3-huzhao.mp3",
+          "example": {
+            "hanzi": "别忘了带你的护照。",
+            "pinyin": "Bié wàng le dài nǐ de hùzhào.",
+            "meaning": "Don't forget to bring your passport.",
+            "audio": "/audio/hsk3/s3-huzhao.mp3"
+          }
+        },
+        {
+          "id": "h3-xingli",
+          "hanzi": "行李",
+          "pinyin": "xíng li",
+          "tones": [2, 5],
+          "meaning": "luggage / baggage",
+          "audio": "/audio/hsk3/h3-xingli.mp3",
+          "example": {
+            "hanzi": "我的行李箱有点重。",
+            "pinyin": "Wǒ de xínglixiāng yǒudiǎn zhòng.",
+            "meaning": "My suitcase is a bit heavy.",
+            "audio": "/audio/hsk3/s3-xingli.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p3-biewangle",
+          "template": "别忘了带 [Item]。",
+          "pinyin": "Bié wàng le dài [Item].",
+          "meaning": "Don't forget to bring [Item].",
+          "swaps": ["护照", "行李", "充电器"]
+        },
+        {
+          "id": "p3-zuo",
+          "template": "坐 [Transport] 去很方便。",
+          "pinyin": "Zuò [Transport] qù hěn fāngbiàn.",
+          "meaning": "Going by [Transport] is very convenient.",
+          "swaps": ["地铁", "高铁", "出租车"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "我们怎么去机场比较方便？",
+          "pinyin": "Wǒmen zěnme qù jīchǎng bǐjiào fāngbiàn?",
+          "meaning": "What's the most convenient way to get to the airport?",
+          "audio": "/audio/hsk3/d3-u1-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "坐地铁最快，大概四十分钟。",
+          "pinyin": "Zuò dìtiě zuì kuài, dàgài sìshí fēnzhōng.",
+          "meaning": "The subway is fastest, about forty minutes.",
+          "audio": "/audio/hsk3/d3-u1-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "好的，我已经收拾好行李了。",
+          "pinyin": "Hǎo de, wǒ yǐjīng shōushi hǎo xíngli le.",
+          "meaning": "Okay, I've already packed my luggage.",
+          "audio": "/audio/hsk3/d3-u1-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "出门前检查一下护照。",
+          "pinyin": "Chūmén qián jiǎnchá yíxià hùzhào.",
+          "meaning": "Check your passport before heading out.",
+          "audio": "/audio/hsk3/d3-u1-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u2",
+      "title": "Weather & Plans",
+      "description": "Change plans smoothly based on weather and timing.",
+      "vocab": [
+        {
+          "id": "h3-jueding",
+          "hanzi": "决定",
+          "pinyin": "jué dìng",
+          "tones": [2, 4],
+          "meaning": "to decide / decision",
+          "audio": "/audio/hsk3/h3-jueding.mp3",
+          "example": {
+            "hanzi": "我们决定明天去公园。",
+            "pinyin": "Wǒmen juédìng míngtiān qù gōngyuán.",
+            "meaning": "We decided to go to the park tomorrow.",
+            "audio": "/audio/hsk3/s3-jueding.mp3"
+          }
+        },
+        {
+          "id": "h3-turan",
+          "hanzi": "突然",
+          "pinyin": "tū rán",
+          "tones": [1, 2],
+          "meaning": "suddenly",
+          "audio": "/audio/hsk3/h3-turan.mp3",
+          "example": {
+            "hanzi": "外面突然下雨了。",
+            "pinyin": "Wàimiàn tūrán xiàyǔ le.",
+            "meaning": "It suddenly started raining outside.",
+            "audio": "/audio/hsk3/s3-turan.mp3"
+          }
+        },
+        {
+          "id": "h3-jihan",
+          "hanzi": "季节",
+          "pinyin": "jì jié",
+          "tones": [4, 2],
+          "meaning": "season",
+          "audio": "/audio/hsk3/h3-jijie.mp3",
+          "example": {
+            "hanzi": "秋天是我最喜欢的季节。",
+            "pinyin": "Qiūtiān shì wǒ zuì xǐhuan de jìjié.",
+            "meaning": "Autumn is my favorite season.",
+            "audio": "/audio/hsk3/s3-jijie.mp3"
+          }
+        },
+        {
+          "id": "h3-huanjing",
+          "hanzi": "环境",
+          "pinyin": "huán jìng",
+          "tones": [2, 4],
+          "meaning": "environment / atmosphere",
+          "audio": "/audio/hsk3/h3-huanjing.mp3",
+          "example": {
+            "hanzi": "这家咖啡店的环境很安静。",
+            "pinyin": "Zhè jiā kāfēidiàn de huánjìng hěn ānjìng.",
+            "meaning": "The atmosphere in this café is very quiet.",
+            "audio": "/audio/hsk3/s3-huanjing.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p3-ruguo",
+          "template": "如果 [Condition]，我们就 [Plan]。",
+          "pinyin": "Rúguǒ [Condition], wǒmen jiù [Plan].",
+          "meaning": "If [Condition], we will [Plan].",
+          "swaps": ["下雨了", "天气好", "你方便"]
+        },
+        {
+          "id": "p3-zuixihuan",
+          "template": "[Item] 是我最喜欢的季节。",
+          "pinyin": "[Item] shì wǒ zuì xǐhuan de jìjié.",
+          "meaning": "[Item] is my favorite season.",
+          "swaps": ["春天", "秋天", "冬天"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "外面突然下雨了，怎么办？",
+          "pinyin": "Wàimiàn tūrán xiàyǔ le, zěnme bàn?",
+          "meaning": "It suddenly started raining outside, what should we do?",
+          "audio": "/audio/hsk3/d3-u2-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "那我们决定不去公园了。",
+          "pinyin": "Nà wǒmen juédìng bú qù gōngyuán le.",
+          "meaning": "Then let's decide not to go to the park.",
+          "audio": "/audio/hsk3/d3-u2-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "附近有一家环境很好的咖啡店。",
+          "pinyin": "Fùjìn yǒu yì jiā huánjìng hěn hǎo de kāfēidiàn.",
+          "meaning": "There's a café nearby with a great atmosphere.",
+          "audio": "/audio/hsk3/d3-u2-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "太好了，我们去那里坐一会儿吧。",
+          "pinyin": "Tài hǎo le, wǒmen qù nàlǐ zuò yíhuìr ba.",
+          "meaning": "Great, let's go sit there for a while.",
+          "audio": "/audio/hsk3/d3-u2-4.mp3"
+        }
+      ]
+    }
+  ]
+}

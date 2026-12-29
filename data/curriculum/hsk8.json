@@ -1,0 +1,119 @@
+{
+  "level": 8,
+  "title": "HSK 8 — Advanced II",
+  "units": [
+    {
+      "id": "hsk8-u1",
+      "title": "Structured Debate",
+      "description": "Frame arguments, concede points gracefully, and synthesize conclusions.",
+      "vocab": [
+        {
+          "id": "h8-liju",
+          "hanzi": "依据",
+          "pinyin": "yī jù",
+          "tones": [1, 4],
+          "meaning": "basis / grounds / according to",
+          "audio": "/audio/hsk8/h8-yiju.mp3",
+          "example": {
+            "hanzi": "这个判断有充分的数据作为依据。",
+            "pinyin": "Zhège pànduàn yǒu chōngfèn de shùjù zuòwéi yījù.",
+            "meaning": "This judgment is backed by sufficient data.",
+            "audio": "/audio/hsk8/s8-yiju.mp3"
+          }
+        },
+        {
+          "id": "h8-chongtu",
+          "hanzi": "冲突",
+          "pinyin": "chōng tū",
+          "tones": [1, 1],
+          "meaning": "conflict / clash",
+          "audio": "/audio/hsk8/h8-chongtu.mp3",
+          "example": {
+            "hanzi": "坦诚沟通可以减少不必要的冲突。",
+            "pinyin": "Tǎnchéng gōutōng kěyǐ jiǎnshǎo bù bìyào de chōngtū.",
+            "meaning": "Candid communication reduces unnecessary conflict.",
+            "audio": "/audio/hsk8/s8-chongtu.mp3"
+          }
+        },
+        {
+          "id": "h8-tuoxie",
+          "hanzi": "妥协",
+          "pinyin": "tuǒ xié",
+          "tones": [3, 2],
+          "meaning": "compromise",
+          "audio": "/audio/hsk8/h8-tuoxie.mp3",
+          "example": {
+            "hanzi": "双方经过讨论达成了合理妥协。",
+            "pinyin": "Shuāngfāng jīngguò tǎolùn dáchéng le hélǐ tuǒxié.",
+            "meaning": "Both sides reached a reasonable compromise after discussion.",
+            "audio": "/audio/hsk8/s8-tuoxie.mp3"
+          }
+        },
+        {
+          "id": "h8-gongshi",
+          "hanzi": "共识",
+          "pinyin": "gòng shí",
+          "tones": [4, 2],
+          "meaning": "consensus / shared understanding",
+          "audio": "/audio/hsk8/h8-gongshi.mp3",
+          "example": {
+            "hanzi": "我们在核心目标上已达成共识。",
+            "pinyin": "Wǒmen zài héxīn mùbiāo shàng yǐ dáchéng gòngshí.",
+            "meaning": "We have reached a consensus on the core goal.",
+            "audio": "/audio/hsk8/s8-gongshi.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p8-dacheng",
+          "template": "我们在 [Issue] 上达成了共识。",
+          "pinyin": "Wǒmen zài [Issue] shàng dáchéng le gòngshí.",
+          "meaning": "We reached a consensus on [Issue].",
+          "swaps": ["核心目标", "时间安排", "合作原则"]
+        },
+        {
+          "id": "p8-zuowei",
+          "template": "这个观点以 [Basis] 为依据。",
+          "pinyin": "Zhège guāndiǎn yǐ [Basis] wéi yījù.",
+          "meaning": "This viewpoint is grounded in [Basis].",
+          "swaps": ["长期观察", "实际数据", "用户反馈"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "如果两边的方案有冲突，该怎么推进？",
+          "pinyin": "Rúguǒ liǎngbiān de fāng'àn yǒu chōngtū, gāi zěnme tuījìn?",
+          "meaning": "If the two proposals conflict, how should we proceed?",
+          "audio": "/audio/hsk8/d8-u1-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "先回到共同依据，看看各自最关心什么。",
+          "pinyin": "Xiān huídào gòngtóng yījù, kànkan gèzì zuì guānxīn shénme.",
+          "meaning": "Start with shared evidence and see what matters most to each side.",
+          "audio": "/audio/hsk8/d8-u1-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "那在细节上适当妥协，反而更容易达成共识。",
+          "pinyin": "Nà zài xìjié shàng shìdàng tuǒxié, fǎn'ér gèng róngyì dáchéng gòngshí.",
+          "meaning": "Then compromising on details actually makes consensus easier.",
+          "audio": "/audio/hsk8/d8-u1-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "没错，目标一致，方案自然就能对齐。",
+          "pinyin": "Méicuò, mùbiāo yízhì, fāng'àn zìrán jiù néng duìqí.",
+          "meaning": "Exactly—once goals align, the plan follows naturally.",
+          "audio": "/audio/hsk8/d8-u1-4.mp3"
+        }
+      ]
+    }
+  ]
+}

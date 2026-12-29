@@ -1,0 +1,119 @@
+{
+  "level": 7,
+  "title": "HSK 7 — Advanced I",
+  "units": [
+    {
+      "id": "hsk7-u1",
+      "title": "Innovation & Design",
+      "description": "Discuss strategy, trade-offs, and technology with precision.",
+      "vocab": [
+        {
+          "id": "h7-chuangxin",
+          "hanzi": "创新",
+          "pinyin": "chuàng xīn",
+          "tones": [4, 1],
+          "meaning": "innovation / to innovate",
+          "audio": "/audio/hsk7/h7-chuangxin.mp3",
+          "example": {
+            "hanzi": "持续创新是企业长远发展的动力。",
+            "pinyin": "Chíxù chuàngxīn shì qǐyè chángyuǎn fāzhǎn de dònglì.",
+            "meaning": "Continuous innovation drives long-term enterprise growth.",
+            "audio": "/audio/hsk7/s7-chuangxin.mp3"
+          }
+        },
+        {
+          "id": "h7-quansheng",
+          "hanzi": "权衡",
+          "pinyin": "quán héng",
+          "tones": [2, 2],
+          "meaning": "to weigh / balance trade-offs",
+          "audio": "/audio/hsk7/h7-quanheng.mp3",
+          "example": {
+            "hanzi": "我们在速度和质量之间反复权衡。",
+            "pinyin": "Wǒmen zài sùdù hé zhìliàng zhījiān fǎnfù quánhéng.",
+            "meaning": "We repeatedly weighed speed against quality.",
+            "audio": "/audio/hsk7/s7-quanheng.mp3"
+          }
+        },
+        {
+          "id": "h7-jianju",
+          "hanzi": "兼具",
+          "pinyin": "jiān jù",
+          "tones": [1, 4],
+          "meaning": "to combine both / possess simultaneously",
+          "audio": "/audio/hsk7/h7-jianju.mp3",
+          "example": {
+            "hanzi": "好产品往往兼具美观与实用。",
+            "pinyin": "Hǎo chǎnpǐn wǎngwǎng jiānjù měiguān yǔ shíyòng.",
+            "meaning": "Good products often combine beauty with practicality.",
+            "audio": "/audio/hsk7/s7-jianju.mp3"
+          }
+        },
+        {
+          "id": "h7-kekao",
+          "hanzi": "可靠",
+          "pinyin": "kě kào",
+          "tones": [3, 4],
+          "meaning": "reliable / dependable",
+          "audio": "/audio/hsk7/h7-kekao.mp3",
+          "example": {
+            "hanzi": "离线功能让应用在弱网下依然可靠。",
+            "pinyin": "Líxiàn gōngnéng ràng yìngyòng zài ruòwǎng xià yīrán kěkào.",
+            "meaning": "Offline features keep the app reliable on weak networks.",
+            "audio": "/audio/hsk7/s7-kekao.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p7-jianju",
+          "template": "[Product] 兼具 [Quality A] 与 [Quality B]。",
+          "pinyin": "[Product] jiānjù [Quality A] yǔ [Quality B].",
+          "meaning": "[Product] combines both [Quality A] and [Quality B].",
+          "swaps": ["美观与实用", "简洁与高效", "速度与准确"]
+        },
+        {
+          "id": "p7-quanheng",
+          "template": "我们需要在 [A] 和 [B] 之间权衡。",
+          "pinyin": "Wǒmen xūyào zài [A] hé [B] zhījiān quánhéng.",
+          "meaning": "We need to weigh trade-offs between [A] and [B].",
+          "swaps": ["速度与成本", "功能与简洁", "灵活与稳定"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "做产品设计时，最难的权衡是什么？",
+          "pinyin": "Zuò chǎnpǐn shèjì shí, zuì nán de quánhéng shì shénme?",
+          "meaning": "What is the hardest trade-off in product design?",
+          "audio": "/audio/hsk7/d7-u1-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "通常是在功能丰富与界面简洁之间权衡。",
+          "pinyin": "Tōngcháng shì zài gōngnéng fēngfù yǔ jièmiàn jiǎnjié zhījiān quánhéng.",
+          "meaning": "Usually between rich features and interface simplicity.",
+          "audio": "/audio/hsk7/d7-u1-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "对，如果能兼具易用性和可靠性就理想了。",
+          "pinyin": "Duì, rúguǒ néng jiānjù yìyòngxìng hé kěkàoxìng jiù lǐxiǎng le.",
+          "meaning": "Right, combining ease of use with reliability is ideal.",
+          "audio": "/audio/hsk7/d7-u1-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "真正的创新往往就体现在这些细节上。",
+          "pinyin": "Zhēnzhèng de chuàngxīn wǎngwǎng jiù tǐxiàn zài zhèxiē xìjié shàng.",
+          "meaning": "True innovation often shows up in those very details.",
+          "audio": "/audio/hsk7/d7-u1-4.mp3"
+        }
+      ]
+    }
+  ]
+}

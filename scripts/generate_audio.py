@@ -65,7 +65,7 @@ async def synthesize_all(level: int, force: bool, concurrency: int = 4) -> None:
     async def run_one(text: str, voice: str, out_path: Path) -> None:
         nonlocal generated, skipped
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        if out_path.exists() and not force:
+        if out_path.exists() and out_path.stat().st_size > 0 and not force:
             skipped += 1
             return
         async with semaphore:
@@ -81,10 +81,25 @@ async def synthesize_all(level: int, force: bool, concurrency: int = 4) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate Mainland Mandarin MP3s via edge-tts")
-    parser.add_argument("--level", type=int, default=1, help="HSK level number (default: 1)")
+    parser.add_argument(
+        "--level",
+        type=str,
+        default="1",
+        help="HSK level number (1-9) or 'all' (default: 1)",
+    )
     parser.add_argument("--force", action="store_true", help="Regenerate existing MP3 files")
     args = parser.parse_args()
-    asyncio.run(synthesize_all(level=args.level, force=args.force))
+    if args.level.lower() == "all":
+        curriculum_dir = ROOT / "data" / "curriculum"
+        levels = sorted(
+            int(p.stem.replace("hsk", ""))
+            for p in curriculum_dir.glob("hsk*.json")
+            if p.stem.replace("hsk", "").isdigit()
+        )
+        for lvl in levels:
+            asyncio.run(synthesize_all(level=lvl, force=args.force))
+    else:
+        asyncio.run(synthesize_all(level=int(args.level), force=args.force))
 
 
 if __name__ == "__main__":

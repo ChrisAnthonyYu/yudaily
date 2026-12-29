@@ -1,0 +1,119 @@
+{
+  "level": 5,
+  "title": "HSK 5 — Work & Media",
+  "units": [
+    {
+      "id": "hsk5-u1",
+      "title": "Work Meetings",
+      "description": "Summarize progress, coordinate tasks, and share updates.",
+      "vocab": [
+        {
+          "id": "h5-xiaolv",
+          "hanzi": "效率",
+          "pinyin": "xiào lǜ",
+          "tones": [4, 4],
+          "meaning": "efficiency",
+          "audio": "/audio/hsk5/h5-xiaolv.mp3",
+          "example": {
+            "hanzi": "这个工具大大提高了工作效率。",
+            "pinyin": "Zhège gōngjù dàdà tígāo le gōngzuò xiàolǜ.",
+            "meaning": "This tool greatly improved work efficiency.",
+            "audio": "/audio/hsk5/s5-xiaolv.mp3"
+          }
+        },
+        {
+          "id": "h5-fangan",
+          "hanzi": "方案",
+          "pinyin": "fāng àn",
+          "tones": [1, 4],
+          "meaning": "plan / proposal",
+          "audio": "/audio/hsk5/h5-fangan.mp3",
+          "example": {
+            "hanzi": "请大家看一下新的方案。",
+            "pinyin": "Qǐng dàjiā kàn yíxià xīn de fāng'àn.",
+            "meaning": "Please take a look at the new proposal.",
+            "audio": "/audio/hsk5/s5-fangan.mp3"
+          }
+        },
+        {
+          "id": "h5-hezuo",
+          "hanzi": "合作",
+          "pinyin": "hé zuò",
+          "tones": [2, 4],
+          "meaning": "to cooperate / collaborate",
+          "audio": "/audio/hsk5/h5-hezuo.mp3",
+          "example": {
+            "hanzi": "期待和你们团队继续合作。",
+            "pinyin": "Qīdài hé nǐmen tuánduì jìxù hézuò.",
+            "meaning": "Looking forward to continuing to collaborate with your team.",
+            "audio": "/audio/hsk5/s5-hezuo.mp3"
+          }
+        },
+        {
+          "id": "h5-jindu",
+          "hanzi": "进度",
+          "pinyin": "jìn dù",
+          "tones": [4, 4],
+          "meaning": "progress / schedule",
+          "audio": "/audio/hsk5/h5-jindu.mp3",
+          "example": {
+            "hanzi": "目前项目进度非常顺利。",
+            "pinyin": "Mùqián xiàngmù jìndù fēicháng shùnlì.",
+            "meaning": "Currently the project progress is very smooth.",
+            "audio": "/audio/hsk5/s5-jindu.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p5-muqian",
+          "template": "目前 [Topic] 非常顺利。",
+          "pinyin": "Mùqián [Topic] fēicháng shùnlì.",
+          "meaning": "Currently [Topic] is going very smoothly.",
+          "swaps": ["项目进度", "团队合作", "新方案推进"]
+        },
+        {
+          "id": "p5-tigao",
+          "template": "这样可以提高 [Goal]。",
+          "pinyin": "Zhèyàng kěyǐ tígāo [Goal].",
+          "meaning": "This can improve [Goal].",
+          "swaps": ["工作效率", "沟通质量", "客户满意度"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "目前这个项目的进度怎么样？",
+          "pinyin": "Mùqián zhège xiàngmù de jìndù zěnmeyàng?",
+          "meaning": "How is the current progress of this project?",
+          "audio": "/audio/hsk5/d5-u1-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "非常顺利，我们刚完成了新版方案。",
+          "pinyin": "Fēicháng shùnlì, wǒmen gāng wánchéng le xīnbǎn fāng'àn.",
+          "meaning": "Very smooth—we just finished the new proposal.",
+          "audio": "/audio/hsk5/d5-u1-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "太好了，这样能大大提高团队效率。",
+          "pinyin": "Tài hǎo le, zhèyàng néng dàdà tígāo tuánduì xiàolǜ.",
+          "meaning": "Great, that will really boost team efficiency.",
+          "audio": "/audio/hsk5/d5-u1-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "接下来我们和设计部一起合作推进。",
+          "pinyin": "Jiēxiàlái wǒmen hé shèjìbù yìqǐ hézuò tuījìn.",
+          "meaning": "Next we'll collaborate with the design team to move it forward.",
+          "audio": "/audio/hsk5/d5-u1-4.mp3"
+        }
+      ]
+    }
+  ]
+}
