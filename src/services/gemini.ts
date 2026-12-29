@@ -238,3 +238,63 @@ export async function getPronunciationFeedback(options: {
     };
   }
 }
+
+export interface DictionaryLookupResult {
+  hanzi: string;
+  pinyin: string;
+  meaning: string;
+  breakdown: string[];
+  synonyms: string[];
+  antonyms: string[];
+  examples: Array<{
+    hanzi: string;
+    pinyin: string;
+    meaning: string;
+  }>;
+}
+
+export async function lookupDictionaryWord(options: {
+  apiKey: string;
+  level: number;
+  hanzi: string;
+}): Promise<DictionaryLookupResult> {
+  const { apiKey, level, hanzi } = options;
+  const prompt = [
+    `You are YǔDaily's concise Mainland Mandarin (Simplified Chinese, zh-CN) dictionary for an HSK ${level} learner.`,
+    `Explain the word or phrase: "${hanzi}".`,
+    `Return ONLY valid JSON with these exact keys:`,
+    `{"hanzi":"${hanzi}","pinyin":"tone-marked pinyin","meaning":"clear English meaning","breakdown":["字 = literal meaning"],"synonyms":["synonym"],"antonyms":["antonym"],"examples":[{"hanzi":"short sentence 1","pinyin":"pinyin 1","meaning":"English 1"},{"hanzi":"short sentence 2","pinyin":"pinyin 2","meaning":"English 2"}]}`,
+  ].join('\n');
+
+  const raw = await callGemini(apiKey, {
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    generationConfig: {
+      temperature: 0.3,
+      responseMimeType: 'application/json',
+    },
+  });
+
+  const parsed = JSON.parse(stripJsonFence(raw)) as Partial<DictionaryLookupResult>;
+  return {
+    hanzi: typeof parsed.hanzi === 'string' && parsed.hanzi.trim() ? parsed.hanzi.trim() : hanzi,
+    pinyin: typeof parsed.pinyin === 'string' ? parsed.pinyin.trim() : '',
+    meaning: typeof parsed.meaning === 'string' ? parsed.meaning.trim() : '',
+    breakdown: Array.isArray(parsed.breakdown)
+      ? parsed.breakdown.filter((x): x is string => typeof x === 'string')
+      : [],
+    synonyms: Array.isArray(parsed.synonyms)
+      ? parsed.synonyms.filter((x): x is string => typeof x === 'string')
+      : [],
+    antonyms: Array.isArray(parsed.antonyms)
+      ? parsed.antonyms.filter((x): x is string => typeof x === 'string')
+      : [],
+    examples: Array.isArray(parsed.examples)
+      ? parsed.examples
+          .filter(
+            (e): e is { hanzi: string; pinyin: string; meaning: string } =>
+              Boolean(e) && typeof e.hanzi === 'string' && typeof e.meaning === 'string',
+          )
+          .slice(0, 2)
+      : [],
+  };
+}

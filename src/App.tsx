@@ -13,6 +13,7 @@ import { YuLogo } from './components/YuLogo';
 import { OfflineBanner } from './components/OfflineBanner';
 import { LearnPage } from './pages/LearnPage';
 import { LessonPlayer } from './pages/LessonPlayer';
+import { PinyinBootcamp } from './pages/PinyinBootcamp';
 import { GamesPage } from './pages/GamesPage';
 import { TutorPage } from './pages/TutorPage';
 import { ReviewPage } from './pages/ReviewPage';
@@ -21,6 +22,7 @@ import { SettingsPage } from './pages/SettingsPage';
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('learn');
   const [activeUnit, setActiveUnit] = useState<CurriculumUnit | null>(null);
+  const [showBootcamp, setShowBootcamp] = useState(false);
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [completedUnitIds, setCompletedUnitIds] = useState<string[]>(() => loadCompletedUnits());
   const [isOnline, setIsOnline] = useState<boolean>(() =>
@@ -64,6 +66,7 @@ export function App() {
   const handleSelectTab = (tab: NavTab) => {
     audioService.stop();
     setActiveUnit(null);
+    setShowBootcamp(false);
     setActiveTab(tab);
   };
 
@@ -103,12 +106,15 @@ export function App() {
           {!isOnline && activeTab !== 'tutor' && <OfflineBanner compact />}
 
           {activeTab === 'learn' &&
-            (activeUnit ? (
+            (showBootcamp ? (
+              <PinyinBootcamp onExit={() => setShowBootcamp(false)} />
+            ) : activeUnit ? (
               <LessonPlayer
                 unit={activeUnit}
                 settings={settings}
                 onExit={() => setActiveUnit(null)}
                 onComplete={handleCompleteUnit}
+                onOpenTutor={() => handleSelectTab('tutor')}
               />
             ) : (
               <LearnPage
@@ -116,6 +122,8 @@ export function App() {
                 completedUnitIds={completedUnitIds}
                 onSelectLevel={(level) => handleUpdateSettings({ activeLevel: level })}
                 onStartUnit={(unit) => setActiveUnit(unit)}
+                onOpenBootcamp={() => setShowBootcamp(true)}
+                onOpenReview={() => handleSelectTab('review')}
               />
             ))}
           {activeTab === 'games' && <GamesPage settings={settings} />}

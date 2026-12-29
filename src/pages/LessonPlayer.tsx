@@ -1,49 +1,178 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Eye, RotateCcw } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Eye,
+  Languages,
+  Layers,
+  MessageSquare,
+  RotateCcw,
+  Sparkles,
+  Volume2,
+} from 'lucide-react';
 import type { AppSettings, CurriculumUnit } from '../data/types';
 import { ToneText } from '../components/ToneText';
 import { AudioButton } from '../components/AudioButton';
 import { VoiceRecorder } from '../components/VoiceRecorder';
-import { audioService } from '../services/audio';
+import { DictionaryModal } from '../components/DictionaryModal';
+import { audioService, resolveAudioUrl } from '../services/audio';
+import {
+  addDailyStudyMinutes,
+  loadAllModuleProgress,
+  saveUnitModuleProgress,
+  type UnitModuleId,
+  type UnitModuleProgress,
+} from '../services/progress';
 
 interface LessonPlayerProps {
   unit: CurriculumUnit;
   settings: AppSettings;
   onExit: () => void;
   onComplete: (unit: CurriculumUnit) => void;
+  onOpenTutor?: () => void;
 }
 
-type LessonStep = 1 | 2 | 3 | 4;
+const UNIT_ILLUSTRATIONS: Record<string, string> = {
+  'hsk1-u1': '/illustrations/greetings.jpg',
+  'hsk1-u2': '/illustrations/student.jpg',
+  'hsk1-u3': '/illustrations/coffee.jpg',
+  'hsk1-u4': '/illustrations/subway.jpg',
+  'hsk2-u1': '/illustrations/student.jpg',
+  'hsk2-u2': '/illustrations/coffee.jpg',
+  'hsk3-u1': '/illustrations/subway.jpg',
+  'hsk3-u2': '/illustrations/greetings.jpg',
+};
 
-const STEP_LABELS: { step: LessonStep; title: string }[] = [
-  { step: 1, title: 'Listen & Shadow' },
-  { step: 2, title: 'Pattern Builder' },
-  { step: 3, title: 'Mini-Dialogue' },
-  { step: 4, title: 'Quick Check' },
+const GRAMMAR_EXAMPLES = [
+  {
+    parts: [
+      { text: '我', role: 'subject' as const },
+      { text: '是', role: 'verb' as const },
+      { text: '学生', role: 'object' as const },
+    ],
+    pinyin: 'Wǒ shì xuéshēng.',
+    english: 'I am a student.',
+    illustration: '/illustrations/student.jpg',
+  },
+  {
+    parts: [
+      { text: '我', role: 'subject' as const },
+      { text: '叫', role: 'verb' as const },
+      { text: '小语', role: 'object' as const },
+    ],
+    pinyin: 'Wǒ jiào Xiǎoyǔ.',
+    english: 'My name is Xiaoyu.',
+    illustration: '/illustrations/greetings.jpg',
+  },
+  {
+    parts: [
+      { text: '你', role: 'subject' as const },
+      { text: '喝', role: 'verb' as const },
+      { text: '咖啡', role: 'object' as const },
+    ],
+    pinyin: 'Nǐ hē kāfēi.',
+    english: 'You drink coffee.',
+    illustration: '/illustrations/coffee.jpg',
+  },
 ];
 
-export function LessonPlayer({ unit, settings, onExit, onComplete }: LessonPlayerProps) {
-  const [step, setStep] = useState<LessonStep>(1);
+const ROLE_STYLES = {
+  subject: 'bg-amber-500/15 text-amber-600 dark:text-amber-300',
+  verb: 'bg-violet-500/15 text-violet-600 dark:text-violet-300',
+  object: 'bg-sky-500/15 text-sky-600 dark:text-sky-300',
+};
+
+const ROLE_TEXT_STYLES = {
+  subject: 'text-amber-600 dark:text-amber-300',
+  verb: 'text-violet-600 dark:text-violet-300',
+  object: 'text-sky-600 dark:text-sky-300',
+};
+
+export function LessonPlayer({
+  unit,
+  settings,
+  onExit,
+  onComplete,
+  onOpenTutor,
+}: LessonPlayerProps) {
+  const [activeModule, setActiveModule] = useState<UnitModuleId | null>(null);
+  const [moduleProgress, setModuleProgress] = useState<UnitModuleProgress>(
+    () => loadAllModuleProgress()[unit.id] ?? {},
+  );
+  const [showPinyin, setShowPinyin] = useState(settings.showPinyin);
+  const [showTranslation, setShowTranslation] = useState(true);
+  const [lookupWord, setLookupWord] = useState<string | null>(null);
+
   const [vocabIndex, setVocabIndex] = useState(0);
   const [patternSwaps, setPatternSwaps] = useState<Record<string, number>>({});
   const [checkIndex, setCheckIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [finished, setFinished] = useState(false);
 
+  const heroImage = UNIT_ILLUSTRATIONS[unit.id];
   const activeVocab = unit.vocab[vocabIndex] ?? unit.vocab[0];
   const activeCheck = unit.vocab[checkIndex] ?? unit.vocab[0];
 
-  const handleGoStep = (next: LessonStep) => {
+  const markProgress = (moduleId: UnitModuleId, percent: number) => {
+    const next = saveUnitModuleProgress(unit.id, moduleId, percent);
+    setModuleProgress(next);
+  };
+
+  const openModule = (moduleId: UnitModuleId) => {
     audioService.stop();
-    setStep(next);
+    setRevealed(false);
+    setActiveModule(moduleId);
+  };
+
+  const returnToChecklist = () => {
+    audioService.stop();
+    setActiveModule(null);
     setRevealed(false);
   };
 
-  const handleFinishLesson = () => {
-    audioService.stop();
-    onComplete(unit);
-    setFinished(true);
+  const finishModuleAndReturn = (moduleId: UnitModuleId, minutes = 1.5) => {
+    markProgress(moduleId, 100);
+    addDailyStudyMinutes(minutes);
+    if (moduleId === 'quiz') {
+      onComplete(unit);
+      setFinished(true);
+      return;
+    }
+    returnToChecklist();
   };
+
+  const inLessonToggles = (
+    <div className="flex items-center gap-1.5 shrink-0">
+      <button
+        type="button"
+        onClick={() => setShowPinyin((prev) => !prev)}
+        title="Toggle pinyin"
+        aria-pressed={showPinyin}
+        className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+          showPinyin
+            ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+            : 'bg-[var(--bg-surface-muted)] text-[var(--text-muted)]'
+        }`}
+      >
+        ā
+      </button>
+      <button
+        type="button"
+        onClick={() => setShowTranslation((prev) => !prev)}
+        title="Toggle English translation"
+        aria-pressed={showTranslation}
+        className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+          showTranslation
+            ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+            : 'bg-[var(--bg-surface-muted)] text-[var(--text-muted)]'
+        }`}
+      >
+        <Languages className="w-3.5 h-3.5" />
+      </button>
+    </div>
+  );
 
   if (finished) {
     return (
@@ -53,9 +182,7 @@ export function LessonPlayer({ unit, settings, onExit, onComplete }: LessonPlaye
             <CheckCircle2 className="w-8 h-8" />
           </div>
           <div className="space-y-1.5">
-            <h1 className="text-2xl font-semibold text-[var(--text-primary)]">
-              Unit Complete!
-            </h1>
+            <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Unit Complete!</h1>
             <p className="text-sm text-[var(--text-secondary)]">
               You finished <strong>{unit.title}</strong>. All {unit.vocab.length} words have been
               added to your Daily Review deck.
@@ -66,21 +193,21 @@ export function LessonPlayer({ unit, settings, onExit, onComplete }: LessonPlaye
               type="button"
               onClick={() => {
                 setFinished(false);
-                setStep(1);
+                setActiveModule(null);
                 setVocabIndex(0);
                 setCheckIndex(0);
               }}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-[var(--bg-surface-muted)] text-[var(--text-primary)] cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
-              Practice Again
+              Back to Modules
             </button>
             <button
               type="button"
               onClick={onExit}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] cursor-pointer"
             >
-              Back to Learn
+              Done
             </button>
           </div>
         </section>
@@ -88,139 +215,251 @@ export function LessonPlayer({ unit, settings, onExit, onComplete }: LessonPlaye
     );
   }
 
+  // Unit Module Checklist View (SuperChinese-inspired)
+  if (!activeModule) {
+    const modules: Array<{
+      id: UnitModuleId;
+      title: string;
+      subtitle: string;
+      icon: typeof BookOpen;
+      iconBg: string;
+      percent: number;
+    }> = [
+      {
+        id: 'vocab',
+        title: 'Vocabulary',
+        subtitle: unit.vocab.map((v) => v.hanzi).join(', '),
+        icon: BookOpen,
+        iconBg: 'bg-amber-500/15 text-amber-600 dark:text-amber-300',
+        percent: moduleProgress.vocab ?? 0,
+      },
+      {
+        id: 'grammar',
+        title: 'Grammar & Patterns',
+        subtitle: unit.patterns.map((p) => p.template).slice(0, 2).join(' · '),
+        icon: Layers,
+        iconBg: 'bg-violet-500/15 text-violet-600 dark:text-violet-300',
+        percent: moduleProgress.grammar ?? 0,
+      },
+      {
+        id: 'conversation',
+        title: 'Conversation',
+        subtitle: `${unit.dialogue.length}-line real-life Mainland dialogue`,
+        icon: MessageSquare,
+        iconBg: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300',
+        percent: moduleProgress.conversation ?? 0,
+      },
+      {
+        id: 'quiz',
+        title: 'Quick Check',
+        subtitle: `Fast ${unit.vocab.length}-card recall check & SRS unlock`,
+        icon: CheckCircle2,
+        iconBg: 'bg-sky-500/15 text-sky-600 dark:text-sky-300',
+        percent: moduleProgress.quiz ?? 0,
+      },
+    ];
+
+    return (
+      <div className="max-w-2xl mx-auto space-y-5">
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              audioService.stop();
+              onExit();
+            }}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Learn</span>
+          </button>
+          {inLessonToggles}
+        </div>
+
+        <section className="surface-card rounded-3xl overflow-hidden">
+          {heroImage && (
+            <img
+              src={resolveAudioUrl(heroImage)}
+              alt={unit.title}
+              className="w-full h-40 sm:h-48 object-cover"
+            />
+          )}
+          <div className="p-5 space-y-1">
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+              {unit.title}
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)]">{unit.description}</p>
+          </div>
+        </section>
+
+        <section className="space-y-2.5">
+          {modules.map(({ id, title, subtitle, icon: Icon, iconBg, percent }) => {
+            const done = percent >= 100;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => openModule(id)}
+                className="w-full surface-card rounded-2xl p-4 flex items-center justify-between gap-4 text-left hover:border-[var(--accent)] transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${iconBg}`}>
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[15px] font-semibold text-[var(--text-primary)]">{title}</div>
+                    <div className="text-xs text-[var(--text-secondary)] truncate">{subtitle}</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  {percent > 0 && (
+                    <span className="text-xs font-semibold text-[var(--accent)]">{percent}%</span>
+                  )}
+                  {done ? (
+                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                  ) : (
+                    <ArrowRight className="w-4 h-4 text-[var(--text-muted)]" />
+                  )}
+                </div>
+              </button>
+            );
+          })}
+
+          {onOpenTutor && (
+            <button
+              type="button"
+              onClick={() => {
+                audioService.stop();
+                onOpenTutor();
+              }}
+              className="w-full surface-card rounded-2xl p-4 flex items-center justify-between gap-4 text-left hover:border-[var(--accent)] transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-11 h-11 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[15px] font-semibold text-[var(--text-primary)]">
+                    AI Speaking Practice
+                  </div>
+                  <div className="text-xs text-[var(--text-secondary)] truncate">
+                    Roleplay & Pronunciation Clinic (optional AI tone tips)
+                  </div>
+                </div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-[var(--accent)] shrink-0" />
+            </button>
+          )}
+        </section>
+
+        <DictionaryModal
+          word={lookupWord}
+          settings={settings}
+          onClose={() => setLookupWord(null)}
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-6 max-w-3xl mx-auto">
-      {/* Header & Step Progress */}
+    <div className="max-w-2xl mx-auto space-y-5">
+      {/* Top Bar */}
       <div className="flex items-center justify-between gap-3">
         <button
           type="button"
-          onClick={() => {
-            audioService.stop();
-            onExit();
-          }}
+          onClick={returnToChecklist}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Back</span>
+          <span>Modules</span>
         </button>
-        <div className="text-right">
-          <div className="text-sm font-semibold text-[var(--text-primary)]">{unit.title}</div>
-          <div className="text-xs text-[var(--text-muted)]">Step {step} of 4</div>
-        </div>
+        {inLessonToggles}
       </div>
 
-      {/* 4-Step Tabs */}
-      <div className="grid grid-cols-4 gap-2">
-        {STEP_LABELS.map((item) => {
-          const isCurrent = item.step === step;
-          const isDone = item.step < step;
-          return (
-            <button
-              key={item.step}
-              type="button"
-              onClick={() => handleGoStep(item.step)}
-              className={`rounded-2xl px-2 py-2.5 text-center transition-colors cursor-pointer ${
-                isCurrent
-                  ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
-                  : isDone
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                    : 'bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-muted)]'
-              }`}
-            >
-              <div className="text-[10px] font-semibold uppercase opacity-80">
-                {item.step}
-              </div>
-              <div className="text-[11px] font-medium truncate">{item.title}</div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* STEP 1: LISTEN & SHADOW */}
-      {step === 1 && activeVocab && (
+      {/* Vocabulary Module */}
+      {activeModule === 'vocab' && activeVocab && (
         <section className="surface-card rounded-3xl p-6 space-y-6">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Word {vocabIndex + 1} of {unit.vocab.length}
+          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+            <span className="font-semibold uppercase tracking-wider text-[var(--accent)]">
+              Vocabulary · Tap word for dictionary
             </span>
-            <div className="flex items-center gap-1.5">
-              {unit.vocab.map((v, idx) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  onClick={() => setVocabIndex(idx)}
-                  aria-label={`Select word ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    idx === vocabIndex
-                      ? 'w-6 bg-[var(--accent)]'
-                      : 'w-2 bg-[var(--border-strong)]'
-                  }`}
-                />
-              ))}
-            </div>
+            <span>
+              {vocabIndex + 1} / {unit.vocab.length}
+            </span>
           </div>
 
-          <div className="text-center py-4 space-y-3">
-            <div className="flex justify-center">
+          <div className="text-center space-y-3 py-2">
+            <button
+              type="button"
+              onClick={() => setLookupWord(activeVocab.hanzi)}
+              className="group inline-flex flex-col items-center gap-1 cursor-pointer rounded-2xl px-4 py-2 hover:bg-[var(--bg-surface-muted)] transition-colors"
+              title="Tap for Pop-Up Dictionary"
+            >
               <ToneText
                 hanzi={activeVocab.hanzi}
                 pinyin={activeVocab.pinyin}
                 tones={activeVocab.tones}
                 showToneColors={settings.showToneColors}
-                showPinyin={settings.showPinyin}
-                hanziClassName="text-5xl font-semibold text-[var(--text-primary)]"
-                pinyinClassName="text-lg justify-center w-full mb-1"
+                showPinyin={showPinyin}
+                hanziClassName="text-5xl font-semibold tracking-wide"
+                pinyinClassName="text-base justify-center w-full"
               />
-            </div>
-            <p className="text-lg font-medium text-[var(--text-secondary)]">
-              {activeVocab.meaning}
-            </p>
+              <span className="inline-flex items-center gap-1 text-[11px] text-[var(--accent)] opacity-80 group-hover:opacity-100">
+                <BookOpen className="w-3 h-3" />
+                Tap for meaning, synonyms & examples
+              </span>
+            </button>
+
+            {showTranslation && (
+              <p className="text-lg text-[var(--text-secondary)]">{activeVocab.meaning}</p>
+            )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <AudioButton src={activeVocab.audio} label="Hear Native" />
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <AudioButton src={activeVocab.audio} label="Listen" showSlowToggle />
             <VoiceRecorder nativeAudioSrc={activeVocab.audio} />
           </div>
 
-          {/* Example sentence */}
-          <div className="rounded-2xl bg-[var(--bg-surface-muted)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-0.5">
+          <div className="rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] p-4 flex items-start justify-between gap-3">
+            <div className="space-y-1">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                Example Sentence
+                Example
               </div>
-              <div className="hanzi text-lg font-medium text-[var(--text-primary)]">
+              <div className="hanzi text-[17px] font-medium text-[var(--text-primary)]">
                 {activeVocab.example.hanzi}
               </div>
-              {settings.showPinyin && (
+              {showPinyin && (
                 <div className="text-xs text-[var(--text-secondary)]">
                   {activeVocab.example.pinyin}
                 </div>
               )}
-              <div className="text-xs text-[var(--text-muted)]">
-                {activeVocab.example.meaning}
-              </div>
+              {showTranslation && (
+                <div className="text-xs text-[var(--text-muted)]">
+                  {activeVocab.example.meaning}
+                </div>
+              )}
             </div>
-            <AudioButton
-              src={activeVocab.example.audio}
-              label="Sentence"
-              size="sm"
-              variant="subtle"
-            />
+            <AudioButton src={activeVocab.example.audio} label="Play" size="sm" variant="subtle" />
           </div>
 
           <div className="flex items-center justify-between pt-2">
             <button
               type="button"
               disabled={vocabIndex === 0}
-              onClick={() => setVocabIndex((i) => Math.max(0, i - 1))}
-              className="px-4 py-2 rounded-xl text-sm font-medium bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] disabled:opacity-40 cursor-pointer disabled:cursor-default"
+              onClick={() => setVocabIndex((prev) => Math.max(0, prev - 1))}
+              className="px-4 py-2.5 rounded-xl text-sm font-medium bg-[var(--bg-surface-muted)] text-[var(--text-primary)] disabled:opacity-40 cursor-pointer"
             >
               Previous
             </button>
-            {vocabIndex < unit.vocab.length - 1 ? (
+            {vocabIndex + 1 < unit.vocab.length ? (
               <button
                 type="button"
-                onClick={() => setVocabIndex((i) => i + 1)}
+                onClick={() => {
+                  const next = vocabIndex + 1;
+                  setVocabIndex(next);
+                  markProgress('vocab', Math.round((next / unit.vocab.length) * 100));
+                }}
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] cursor-pointer"
               >
                 <span>Next Word</span>
@@ -229,204 +468,306 @@ export function LessonPlayer({ unit, settings, onExit, onComplete }: LessonPlaye
             ) : (
               <button
                 type="button"
-                onClick={() => handleGoStep(2)}
+                onClick={() => finishModuleAndReturn('vocab', 2)}
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] cursor-pointer"
               >
-                <span>Pattern Builder</span>
-                <ArrowRight className="w-4 h-4" />
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Complete Vocab</span>
               </button>
             )}
           </div>
         </section>
       )}
 
-      {/* STEP 2: PATTERN BUILDER */}
-      {step === 2 && (
-        <section className="space-y-4">
+      {/* Grammar & Patterns Module */}
+      {activeModule === 'grammar' && (
+        <div className="space-y-4">
+          <section className="surface-card rounded-3xl p-5 space-y-4">
+            <div className="space-y-1">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                Grammar Visual · Common Sentence Structure
+              </span>
+              <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+                句子的一般结构
+              </h2>
+            </div>
+
+            {/* Color-coded syntax chips */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={`px-3 py-1 rounded-xl text-xs font-semibold ${ROLE_STYLES.subject}`}>
+                Subject
+              </span>
+              <span className="text-[var(--text-muted)] font-semibold">+</span>
+              <span className={`px-3 py-1 rounded-xl text-xs font-semibold ${ROLE_STYLES.verb}`}>
+                Verb
+              </span>
+              <span className="text-[var(--text-muted)] font-semibold">+</span>
+              <span className={`px-3 py-1 rounded-xl text-xs font-semibold ${ROLE_STYLES.object}`}>
+                Object
+              </span>
+            </div>
+
+            <div className="space-y-3 pt-1">
+              {GRAMMAR_EXAMPLES.map((ex) => (
+                <div
+                  key={ex.pinyin}
+                  className="rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] p-3.5 space-y-2.5"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="space-y-0.5">
+                      <div className="hanzi text-xl font-semibold flex flex-wrap items-center gap-1">
+                        {ex.parts.map((part, i) => (
+                          <button
+                            key={`${part.text}-${i}`}
+                            type="button"
+                            onClick={() => setLookupWord(part.text)}
+                            className={`hover:underline cursor-pointer ${ROLE_TEXT_STYLES[part.role]}`}
+                          >
+                            {part.text}
+                          </button>
+                        ))}
+                        <span className="text-[var(--text-primary)]">。</span>
+                      </div>
+                      {showPinyin && (
+                        <div className="text-xs text-[var(--text-secondary)]">{ex.pinyin}</div>
+                      )}
+                      {showTranslation && (
+                        <div className="text-xs text-[var(--text-muted)]">{ex.english}</div>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        audioService.speakChinese(
+                          ex.parts.map((p) => p.text).join(''),
+                          0.88,
+                        )
+                      }
+                      aria-label="Play grammar example"
+                      className="p-2 rounded-xl bg-[var(--bg-surface-muted)] text-[var(--accent)] hover:bg-[var(--accent-soft)] cursor-pointer shrink-0"
+                    >
+                      <Volume2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <img
+                    src={resolveAudioUrl(ex.illustration)}
+                    alt={ex.english}
+                    className="w-full h-32 object-cover rounded-xl"
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+
           {unit.patterns.map((pattern) => {
-            const selectedIdx = patternSwaps[pattern.id] ?? 0;
-            const activeSwap = pattern.swaps[selectedIdx] ?? pattern.swaps[0] ?? '';
-            const builtHanzi = pattern.template.replace(/\[.*?\]/, activeSwap);
-            const builtPinyin = pattern.pinyin.replace(/\[.*?\]/, activeSwap);
-            const builtMeaning = pattern.meaning.replace(/\[.*?\]/, activeSwap);
+            const activeSwapIdx = patternSwaps[pattern.id] ?? 0;
+            const activeSwap = pattern.swaps[activeSwapIdx] ?? pattern.swaps[0];
+            const filledSentence = pattern.template.replace(/\[.*?\]/, activeSwap);
 
             return (
-              <article key={pattern.id} className="surface-card rounded-3xl p-6 space-y-4">
-                <div className="space-y-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
-                    Sentence Pattern
-                  </span>
-                  <div className="hanzi text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
-                    {builtHanzi}
-                  </div>
-                  {settings.showPinyin && (
-                    <div className="text-sm text-[var(--text-secondary)]">{builtPinyin}</div>
-                  )}
-                  <div className="text-sm text-[var(--text-muted)]">{builtMeaning}</div>
+              <section key={pattern.id} className="surface-card rounded-3xl p-5 space-y-3">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  Pattern Builder
                 </div>
-
-                <div className="space-y-2">
-                  <div className="text-xs font-medium text-[var(--text-muted)]">
-                    Tap to swap word:
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {pattern.swaps.map((word, idx) => {
-                      const isSelected = idx === selectedIdx;
-                      return (
-                        <button
-                          key={word}
-                          type="button"
-                          onClick={() =>
-                            setPatternSwaps((prev) => ({ ...prev, [pattern.id]: idx }))
-                          }
-                          className={`hanzi px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
-                            isSelected
-                              ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
-                              : 'bg-[var(--bg-surface-muted)] text-[var(--text-primary)] hover:bg-[var(--accent-soft)]'
-                          }`}
-                        >
-                          {word}
-                        </button>
-                      );
-                    })}
-                  </div>
+                <div className="hanzi text-2xl font-semibold text-[var(--text-primary)]">
+                  {filledSentence}
                 </div>
-
-                <VoiceRecorder compact />
-              </article>
+                {showPinyin && (
+                  <div className="text-sm text-[var(--text-secondary)]">{pattern.pinyin}</div>
+                )}
+                {showTranslation && (
+                  <div className="text-sm text-[var(--text-muted)]">{pattern.meaning}</div>
+                )}
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {pattern.swaps.map((swap, idx) => (
+                    <button
+                      key={swap}
+                      type="button"
+                      onClick={() => {
+                        setPatternSwaps((prev) => ({ ...prev, [pattern.id]: idx }));
+                        setLookupWord(swap);
+                      }}
+                      className={`hanzi px-3.5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                        idx === activeSwapIdx
+                          ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
+                          : 'bg-[var(--bg-surface-muted)] text-[var(--text-primary)] hover:bg-[var(--accent-soft)]'
+                      }`}
+                    >
+                      {swap}
+                    </button>
+                  ))}
+                </div>
+              </section>
             );
           })}
-
-          <div className="flex justify-end pt-2">
-            <button
-              type="button"
-              onClick={() => handleGoStep(3)}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] cursor-pointer"
-            >
-              <span>Mini-Dialogue</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </section>
-      )}
-
-      {/* STEP 3: MINI-DIALOGUE */}
-      {step === 3 && (
-        <section className="space-y-4">
-          <div className="surface-card rounded-3xl p-5 space-y-4">
-            {unit.dialogue.map((line, idx) => {
-              const isA = line.speaker === 'A';
-              return (
-                <div
-                  key={`${line.audio}-${idx}`}
-                  className={`flex flex-col gap-2 rounded-2xl p-4 ${
-                    isA
-                      ? 'bg-[var(--bg-surface-muted)] mr-4 sm:mr-12'
-                      : 'bg-[var(--accent-soft)] ml-4 sm:ml-12'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                      Speaker {line.speaker} · {line.voice === 'female' ? 'Xiaoxiao' : 'Yunxi'}
-                    </span>
-                    <AudioButton src={line.audio} label="Play" size="sm" variant="subtle" />
-                  </div>
-                  <div className="hanzi text-xl font-medium text-[var(--text-primary)]">
-                    {line.hanzi}
-                  </div>
-                  {settings.showPinyin && (
-                    <div className="text-xs text-[var(--text-secondary)]">{line.pinyin}</div>
-                  )}
-                  <div className="text-xs text-[var(--text-muted)]">{line.meaning}</div>
-                  <div className="pt-1">
-                    <VoiceRecorder nativeAudioSrc={line.audio} compact />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
 
           <div className="flex justify-end">
             <button
               type="button"
-              onClick={() => handleGoStep(4)}
+              onClick={() => finishModuleAndReturn('grammar', 1.5)}
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] cursor-pointer"
             >
-              <span>Quick Check</span>
-              <ArrowRight className="w-4 h-4" />
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Complete Grammar</span>
             </button>
           </div>
-        </section>
+        </div>
       )}
 
-      {/* STEP 4: QUICK CHECK */}
-      {step === 4 && activeCheck && (
-        <section className="surface-card rounded-3xl p-6 sm:p-8 text-center space-y-6">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-            Recall {checkIndex + 1} of {unit.vocab.length}
-          </span>
+      {/* Conversation Module */}
+      {activeModule === 'conversation' && (
+        <div className="space-y-4">
+          <section className="surface-card rounded-3xl p-5 space-y-4">
+            <div className="space-y-1">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                Mini-Dialogue · Listen & Shadow
+              </span>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Play slowly (0.75×) to catch every tone, then record your reply.
+              </p>
+            </div>
 
-          <div className="py-4 space-y-3">
+            <div className="space-y-3">
+              {unit.dialogue.map((line, idx) => (
+                <div
+                  key={line.audio}
+                  className={`rounded-2xl p-4 space-y-2 ${
+                    line.speaker === 'A'
+                      ? 'bg-[var(--bg-canvas)] border border-[var(--border-subtle)]'
+                      : 'bg-[var(--accent-soft)]/50 border border-[var(--accent)]/20'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="space-y-0.5">
+                      <span className="text-[11px] font-semibold text-[var(--accent)]">
+                        Speaker {line.speaker} · Line {idx + 1}
+                      </span>
+                      <div className="hanzi text-[17px] font-medium text-[var(--text-primary)]">
+                        {line.hanzi}
+                      </div>
+                      {showPinyin && (
+                        <div className="text-xs text-[var(--text-secondary)]">{line.pinyin}</div>
+                      )}
+                      {showTranslation && (
+                        <div className="text-xs text-[var(--text-muted)]">{line.meaning}</div>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <AudioButton
+                      src={line.audio}
+                      label="Play"
+                      size="sm"
+                      variant="subtle"
+                      showSlowToggle
+                    />
+                    <VoiceRecorder nativeAudioSrc={line.audio} compact />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => finishModuleAndReturn('conversation', 2)}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] cursor-pointer"
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Complete Conversation</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Quick Check Module */}
+      {activeModule === 'quiz' && activeCheck && (
+        <section className="surface-card rounded-3xl p-6 space-y-6">
+          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+            <span className="font-semibold uppercase tracking-wider text-[var(--accent)]">
+              Quick Check
+            </span>
+            <span>
+              {checkIndex + 1} / {unit.vocab.length}
+            </span>
+          </div>
+
+          <div className="text-center space-y-4 py-4">
+            <button
+              type="button"
+              onClick={() => setLookupWord(activeCheck.hanzi)}
+              className="hanzi text-5xl font-semibold text-[var(--text-primary)] hover:opacity-80 cursor-pointer"
+            >
+              {activeCheck.hanzi}
+            </button>
+
             <div className="flex justify-center">
-              <ToneText
-                hanzi={activeCheck.hanzi}
-                pinyin={revealed ? activeCheck.pinyin : undefined}
-                tones={activeCheck.tones}
-                showToneColors={settings.showToneColors && revealed}
-                showPinyin={revealed}
-                hanziClassName="text-5xl font-semibold text-[var(--text-primary)]"
-                pinyinClassName="text-lg justify-center w-full mb-1"
+              <AudioButton
+                src={activeCheck.audio}
+                label="Hear Audio"
+                variant="subtle"
+                showSlowToggle
               />
             </div>
 
             {revealed ? (
-              <p className="text-lg font-medium text-[var(--text-secondary)]">
-                {activeCheck.meaning}
-              </p>
+              <div className="rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] p-4 max-w-sm mx-auto space-y-1">
+                {showPinyin && (
+                  <div className="text-base font-medium text-[var(--accent)]">
+                    {activeCheck.pinyin}
+                  </div>
+                )}
+                {showTranslation && (
+                  <div className="text-sm text-[var(--text-primary)]">{activeCheck.meaning}</div>
+                )}
+              </div>
             ) : (
-              <p className="text-sm text-[var(--text-muted)]">
-                Say it out loud, then reveal to check.
-              </p>
+              <button
+                type="button"
+                onClick={() => setRevealed(true)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-[var(--bg-surface-muted)] text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] cursor-pointer"
+              >
+                <Eye className="w-4 h-4" />
+                <span>Show Answer</span>
+              </button>
             )}
           </div>
 
-          <div className="flex justify-center">
-            <AudioButton src={activeCheck.audio} label="Listen" variant="subtle" />
+          <div className="flex justify-end">
+            {checkIndex + 1 < unit.vocab.length ? (
+              <button
+                type="button"
+                onClick={() => {
+                  const next = checkIndex + 1;
+                  setCheckIndex(next);
+                  setRevealed(false);
+                  markProgress('quiz', Math.round((next / unit.vocab.length) * 100));
+                }}
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] cursor-pointer"
+              >
+                <span>Next Card</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => finishModuleAndReturn('quiz', 1.5)}
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] cursor-pointer"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Finish Unit</span>
+              </button>
+            )}
           </div>
-
-          {!revealed ? (
-            <button
-              type="button"
-              onClick={() => setRevealed(true)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] cursor-pointer"
-            >
-              <Eye className="w-4 h-4" />
-              <span>Reveal Answer</span>
-            </button>
-          ) : checkIndex < unit.vocab.length - 1 ? (
-            <button
-              type="button"
-              onClick={() => {
-                setCheckIndex((i) => i + 1);
-                setRevealed(false);
-              }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] cursor-pointer"
-            >
-              <span>Got It · Next</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={handleFinishLesson}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] cursor-pointer"
-            >
-              <CheckCircle2 className="w-4 h-4" />
-              <span>Finish Unit & Add to Review</span>
-            </button>
-          )}
         </section>
       )}
+
+      <DictionaryModal
+        word={lookupWord}
+        settings={settings}
+        onClose={() => setLookupWord(null)}
+      />
     </div>
   );
 }

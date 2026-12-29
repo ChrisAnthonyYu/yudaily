@@ -35,13 +35,20 @@ class AudioService {
       this.audio.currentTime = 0;
       this.audio = null;
     }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore speech synthesis errors on restricted browsers
+      }
+    }
     if (this.currentUrl !== null) {
       this.currentUrl = null;
       this.notify();
     }
   }
 
-  async play(url: string): Promise<void> {
+  async play(url: string, playbackRate = 1): Promise<void> {
     const resolved = resolveAudioUrl(url);
     if (this.currentUrl === resolved) {
       this.stop();
@@ -51,6 +58,7 @@ class AudioService {
     this.stop();
 
     const audio = new Audio(resolved);
+    audio.playbackRate = playbackRate;
     this.audio = audio;
     this.currentUrl = resolved;
     this.notify();
@@ -79,6 +87,24 @@ class AudioService {
         this.currentUrl = null;
         this.notify();
       }
+    }
+  }
+
+  speakChinese(text: string, rate = 0.92): void {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    this.stop();
+    try {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'zh-CN';
+      utterance.rate = rate;
+      const voices = window.speechSynthesis.getVoices();
+      const mainland =
+        voices.find((v) => v.lang === 'zh-CN') ??
+        voices.find((v) => v.lang.toLowerCase().startsWith('zh'));
+      if (mainland) utterance.voice = mainland;
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      // Gracefully ignore if browser blocks TTS
     }
   }
 }
