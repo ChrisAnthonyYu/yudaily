@@ -1,14 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { Mic, Play, Square, Volume2 } from 'lucide-react';
 import { VoiceRecorderController } from '../services/recorder';
-import { audioService } from '../services/audio';
+import { audioService, resolveAudioUrl } from '../services/audio';
 
 interface VoiceRecorderProps {
   nativeAudioSrc?: string;
   compact?: boolean;
+  onRecordingComplete?: (blob: Blob) => void;
 }
 
-export function VoiceRecorder({ nativeAudioSrc, compact = false }: VoiceRecorderProps) {
+export function VoiceRecorder({
+  nativeAudioSrc,
+  compact = false,
+  onRecordingComplete,
+}: VoiceRecorderProps) {
   const controllerRef = useRef<VoiceRecorderController | null>(null);
   const [isRecording, setIsRecording] = useState(false);
   const [recordedUrl, setRecordedUrl] = useState<string | null>(null);
@@ -40,6 +45,7 @@ export function VoiceRecorder({ nativeAudioSrc, compact = false }: VoiceRecorder
         const result = await controller.stop();
         if (recordedUrl) URL.revokeObjectURL(recordedUrl);
         setRecordedUrl(result.blobUrl);
+        onRecordingComplete?.(result.blob);
       } catch {
         setError('Could not save recording.');
       } finally {
@@ -65,7 +71,7 @@ export function VoiceRecorder({ nativeAudioSrc, compact = false }: VoiceRecorder
 
   const handleCompareBoth = () => {
     if (!nativeAudioSrc || !recordedUrl) return;
-    const nativeAudio = new Audio(nativeAudioSrc);
+    const nativeAudio = new Audio(resolveAudioUrl(nativeAudioSrc));
     nativeAudio.addEventListener('ended', () => {
       window.setTimeout(() => {
         void audioService.play(recordedUrl);

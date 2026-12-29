@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Square, Volume2 } from 'lucide-react';
-import { audioService } from '../services/audio';
+import { audioService, resolveAudioUrl } from '../services/audio';
 
 interface AudioButtonProps {
   src: string;
@@ -21,7 +21,7 @@ export function AudioButton({
     return audioService.subscribe(setPlayingUrl);
   }, []);
 
-  const isPlaying = playingUrl === src;
+  const isPlaying = playingUrl === resolveAudioUrl(src);
 
   const sizeClasses = size === 'sm' ? 'px-3 py-1.5 text-xs gap-1.5' : 'px-4 py-2.5 text-sm gap-2';
   const variantClasses =

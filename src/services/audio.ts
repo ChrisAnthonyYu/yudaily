@@ -1,5 +1,15 @@
 type PlayingListener = (url: string | null) => void;
 
+export function resolveAudioUrl(url: string): string {
+  if (!url) return url;
+  if (/^(https?:|blob:|data:)/i.test(url)) return url;
+  if (url.startsWith('/')) {
+    const base = import.meta.env.BASE_URL || '/';
+    return `${base.endsWith('/') ? base : `${base}/`}${url.slice(1)}`;
+  }
+  return url;
+}
+
 class AudioService {
   private audio: HTMLAudioElement | null = null;
   private currentUrl: string | null = null;
@@ -32,16 +42,17 @@ class AudioService {
   }
 
   async play(url: string): Promise<void> {
-    if (this.currentUrl === url) {
+    const resolved = resolveAudioUrl(url);
+    if (this.currentUrl === resolved) {
       this.stop();
       return;
     }
 
     this.stop();
 
-    const audio = new Audio(url);
+    const audio = new Audio(resolved);
     this.audio = audio;
-    this.currentUrl = url;
+    this.currentUrl = resolved;
     this.notify();
 
     audio.addEventListener('ended', () => {

@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  CheckCircle2,
   Download,
   Eye,
   EyeOff,
   HardDriveDownload,
+  Loader2,
   Monitor,
   Moon,
   Sun,
@@ -16,6 +18,7 @@ import {
   parseImportedBackup,
   saveCompletedUnits,
 } from '../services/storage';
+import { testGeminiConnection } from '../services/gemini';
 import { ToneText } from '../components/ToneText';
 
 interface SettingsPageProps {
@@ -38,6 +41,8 @@ const AUDIO_CACHE_NAME = 'yudaily-audio-cache';
 
 export function SettingsPage({ settings, onUpdateSettings }: SettingsPageProps) {
   const [showKey, setShowKey] = useState(false);
+  const [testingKey, setTestingKey] = useState(false);
+  const [keyTestResult, setKeyTestResult] = useState<{ ok: boolean; message: string } | null>(null);
   const [cachedCount, setCachedCount] = useState<number | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -73,6 +78,22 @@ export function SettingsPage({ settings, onUpdateSettings }: SettingsPageProps) 
     await window.caches.delete(AUDIO_CACHE_NAME);
     setCachedCount(0);
     flashStatus('Offline audio cache cleared.');
+  };
+
+  const handleTestKey = async () => {
+    setTestingKey(true);
+    setKeyTestResult(null);
+    try {
+      await testGeminiConnection(settings.geminiApiKey);
+      setKeyTestResult({ ok: true, message: 'Connected! Your Gemini API key is working.' });
+    } catch (err) {
+      setKeyTestResult({
+        ok: false,
+        message: err instanceof Error ? err.message : 'Could not verify key.',
+      });
+    } finally {
+      setTestingKey(false);
+    }
   };
 
   const handleExport = () => {
@@ -228,14 +249,18 @@ export function SettingsPage({ settings, onUpdateSettings }: SettingsPageProps) 
             Gemini API Key <span className="font-normal text-[var(--text-muted)]">(Optional)</span>
           </h2>
           <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-            Saved locally on this device only. Used for online AI Tutor roleplay in Phase 4.
+            Saved locally on this device only. Never exported or committed. Powers live AI Tutor
+            roleplay & tone coaching.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <input
             type={showKey ? 'text' : 'password'}
             value={settings.geminiApiKey}
-            onChange={(e) => onUpdateSettings({ geminiApiKey: e.target.value })}
+            onChange={(e) => {
+              onUpdateSettings({ geminiApiKey: e.target.value });
+              setKeyTestResult(null);
+            }}
             placeholder="AIza..."
             autoComplete="off"
             spellCheck={false}
@@ -250,6 +275,32 @@ export function SettingsPage({ settings, onUpdateSettings }: SettingsPageProps) 
             {showKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
         </div>
+        {settings.geminiApiKey.trim().length > 0 && (
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <button
+              type="button"
+              onClick={() => void handleTestKey()}
+              disabled={testingKey}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--bg-surface-muted)] text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] transition-colors cursor-pointer disabled:opacity-50"
+            >
+              {testingKey ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <CheckCircle2 className="w-3.5 h-3.5" />
+              )}
+              <span>{testingKey ? 'Testing...' : 'Test Key'}</span>
+            </button>
+            {keyTestResult && (
+              <span
+                className={`text-xs font-medium ${
+                  keyTestResult.ok ? 'text-[var(--accent)]' : 'text-[var(--tone-1)]'
+                }`}
+              >
+                {keyTestResult.message}
+              </span>
+            )}
+          </div>
+        )}
       </section>
 
       {/* Offline Audio Cache */}

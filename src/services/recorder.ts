@@ -1,4 +1,5 @@
 export interface RecordingResult {
+  blob: Blob;
   blobUrl: string;
   mimeType: string;
   durationMs: number;
@@ -76,7 +77,7 @@ export class VoiceRecorderController {
         const blobUrl = URL.createObjectURL(blob);
         const durationMs = Math.max(0, Date.now() - this.startedAt);
         this.cleanup();
-        resolve({ blobUrl, mimeType, durationMs });
+        resolve({ blob, blobUrl, mimeType, durationMs });
       });
 
       recorder.stop();
