@@ -1,0 +1,570 @@
+{
+  "level": 1,
+  "title": "HSK 1 — Foundations",
+  "units": [
+    {
+      "id": "hsk1-u1",
+      "title": "First Greetings",
+      "description": "Say hello, introduce yourself, and be polite.",
+      "vocab": [
+        {
+          "id": "w-nihao",
+          "hanzi": "你好",
+          "pinyin": "nǐ hǎo",
+          "tones": [3, 3],
+          "meaning": "hello",
+          "audio": "/audio/hsk1/w-nihao.mp3",
+          "example": {
+            "hanzi": "你好，我叫小语。",
+            "pinyin": "Nǐ hǎo, wǒ jiào Xiǎoyǔ.",
+            "meaning": "Hello, my name is Xiaoyu.",
+            "audio": "/audio/hsk1/s-nihao.mp3"
+          }
+        },
+        {
+          "id": "w-xiexie",
+          "hanzi": "谢谢",
+          "pinyin": "xiè xie",
+          "tones": [4, 5],
+          "meaning": "thank you",
+          "audio": "/audio/hsk1/w-xiexie.mp3",
+          "example": {
+            "hanzi": "谢谢你的帮助。",
+            "pinyin": "Xièxie nǐ de bāngzhù.",
+            "meaning": "Thank you for your help.",
+            "audio": "/audio/hsk1/s-xiexie.mp3"
+          }
+        },
+        {
+          "id": "w-zaijian",
+          "hanzi": "再见",
+          "pinyin": "zài jiàn",
+          "tones": [4, 4],
+          "meaning": "goodbye",
+          "audio": "/audio/hsk1/w-zaijian.mp3",
+          "example": {
+            "hanzi": "再见，明天见！",
+            "pinyin": "Zàijiàn, míngtiān jiàn!",
+            "meaning": "Goodbye, see you tomorrow!",
+            "audio": "/audio/hsk1/s-zaijian.mp3"
+          }
+        },
+        {
+          "id": "w-wojiao",
+          "hanzi": "我叫",
+          "pinyin": "wǒ jiào",
+          "tones": [3, 4],
+          "meaning": "my name is / I am called",
+          "audio": "/audio/hsk1/w-wojiao.mp3",
+          "example": {
+            "hanzi": "我叫小明。",
+            "pinyin": "Wǒ jiào Xiǎomíng.",
+            "meaning": "My name is Xiaoming.",
+            "audio": "/audio/hsk1/s-wojiao.mp3"
+          }
+        },
+        {
+          "id": "w-shenme",
+          "hanzi": "什么",
+          "pinyin": "shén me",
+          "tones": [2, 5],
+          "meaning": "what",
+          "audio": "/audio/hsk1/w-shenme.mp3",
+          "example": {
+            "hanzi": "这是什么？",
+            "pinyin": "Zhè shì shénme?",
+            "meaning": "What is this?",
+            "audio": "/audio/hsk1/s-shenme.mp3"
+          }
+        },
+        {
+          "id": "w-mingzi",
+          "hanzi": "名字",
+          "pinyin": "míng zi",
+          "tones": [2, 5],
+          "meaning": "name",
+          "audio": "/audio/hsk1/w-mingzi.mp3",
+          "example": {
+            "hanzi": "你叫什么名字？",
+            "pinyin": "Nǐ jiào shénme míngzi?",
+            "meaning": "What is your name?",
+            "audio": "/audio/hsk1/s-mingzi.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p-u1-jiao",
+          "template": "我叫 [Name]。",
+          "pinyin": "Wǒ jiào [Name].",
+          "meaning": "My name is [Name].",
+          "swaps": ["小明", "李华", "小美"]
+        },
+        {
+          "id": "p-u1-hen-gaoxing",
+          "template": "很高兴认识 [Person]。",
+          "pinyin": "Hěn gāoxìng rènshi [Person].",
+          "meaning": "Nice to meet [Person].",
+          "swaps": ["你", "你们", "老师"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "你好！你叫什么名字？",
+          "pinyin": "Nǐ hǎo! Nǐ jiào shénme míngzi?",
+          "meaning": "Hello! What is your name?",
+          "audio": "/audio/hsk1/d-u1-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "你好，我叫小明。",
+          "pinyin": "Nǐ hǎo, wǒ jiào Xiǎomíng.",
+          "meaning": "Hello, my name is Xiaoming.",
+          "audio": "/audio/hsk1/d-u1-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "很高兴认识你！",
+          "pinyin": "Hěn gāoxìng rènshi nǐ!",
+          "meaning": "Nice to meet you!",
+          "audio": "/audio/hsk1/d-u1-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "谢谢，我也很高兴认识你。",
+          "pinyin": "Xièxie, wǒ yě hěn gāoxìng rènshi nǐ.",
+          "meaning": "Thanks, nice to meet you too.",
+          "audio": "/audio/hsk1/d-u1-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u2",
+      "title": "Numbers & Time",
+      "description": "Count naturally, tell time, and talk about your day.",
+      "vocab": [
+        {
+          "id": "w-yi",
+          "hanzi": "一",
+          "pinyin": "yī",
+          "tones": [1],
+          "meaning": "one",
+          "audio": "/audio/hsk1/w-yi.mp3",
+          "example": {
+            "hanzi": "我要一杯水。",
+            "pinyin": "Wǒ yào yì bēi shuǐ.",
+            "meaning": "I would like one cup of water.",
+            "audio": "/audio/hsk1/s-yi.mp3"
+          }
+        },
+        {
+          "id": "w-er",
+          "hanzi": "二",
+          "pinyin": "èr",
+          "tones": [4],
+          "meaning": "two",
+          "audio": "/audio/hsk1/w-er.mp3",
+          "example": {
+            "hanzi": "今天是星期二。",
+            "pinyin": "Jīntiān shì xīngqī'èr.",
+            "meaning": "Today is Tuesday.",
+            "audio": "/audio/hsk1/s-er.mp3"
+          }
+        },
+        {
+          "id": "w-san",
+          "hanzi": "三",
+          "pinyin": "sān",
+          "tones": [1],
+          "meaning": "three",
+          "audio": "/audio/hsk1/w-san.mp3",
+          "example": {
+            "hanzi": "现在三点了。",
+            "pinyin": "Xiànzài sān diǎn le.",
+            "meaning": "It is three o'clock now.",
+            "audio": "/audio/hsk1/s-san.mp3"
+          }
+        },
+        {
+          "id": "w-jintian",
+          "hanzi": "今天",
+          "pinyin": "jīn tiān",
+          "tones": [1, 1],
+          "meaning": "today",
+          "audio": "/audio/hsk1/w-jintian.mp3",
+          "example": {
+            "hanzi": "今天天气很好。",
+            "pinyin": "Jīntiān tiānqì hěn hǎo.",
+            "meaning": "The weather is very nice today.",
+            "audio": "/audio/hsk1/s-jintian.mp3"
+          }
+        },
+        {
+          "id": "w-mingtian",
+          "hanzi": "明天",
+          "pinyin": "míng tiān",
+          "tones": [2, 1],
+          "meaning": "tomorrow",
+          "audio": "/audio/hsk1/w-mingtian.mp3",
+          "example": {
+            "hanzi": "明天见！",
+            "pinyin": "Míngtiān jiàn!",
+            "meaning": "See you tomorrow!",
+            "audio": "/audio/hsk1/s-mingtian.mp3"
+          }
+        },
+        {
+          "id": "w-jidian",
+          "hanzi": "几点",
+          "pinyin": "jǐ diǎn",
+          "tones": [3, 3],
+          "meaning": "what time",
+          "audio": "/audio/hsk1/w-jidian.mp3",
+          "example": {
+            "hanzi": "请问现在几点？",
+            "pinyin": "Qǐngwèn xiànzài jǐ diǎn?",
+            "meaning": "Excuse me, what time is it now?",
+            "audio": "/audio/hsk1/s-jidian.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p-u2-xianzai",
+          "template": "现在 [Time] 点。",
+          "pinyin": "Xiànzài [Time] diǎn.",
+          "meaning": "It is [Time] o'clock now.",
+          "swaps": ["三", "五", "八"]
+        },
+        {
+          "id": "p-u2-jintian",
+          "template": "[Day] 几点见？",
+          "pinyin": "[Day] jǐ diǎn jiàn?",
+          "meaning": "What time are we meeting [Day]?",
+          "swaps": ["今天", "明天", "星期三"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "请问，现在几点了？",
+          "pinyin": "Qǐngwèn, xiànzài jǐ diǎn le?",
+          "meaning": "Excuse me, what time is it now?",
+          "audio": "/audio/hsk1/d-u2-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "现在三点了。",
+          "pinyin": "Xiànzài sān diǎn le.",
+          "meaning": "It is three o'clock now.",
+          "audio": "/audio/hsk1/d-u2-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "我们明天几点见？",
+          "pinyin": "Wǒmen míngtiān jǐ diǎn jiàn?",
+          "meaning": "What time should we meet tomorrow?",
+          "audio": "/audio/hsk1/d-u2-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "明天上午九点见。",
+          "pinyin": "Míngtiān shàngwǔ jiǔ diǎn jiàn.",
+          "meaning": "Let's meet tomorrow at nine in the morning.",
+          "audio": "/audio/hsk1/d-u2-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u3",
+      "title": "Food & Drinks",
+      "description": "Order coffee, tea, and everyday meals with ease.",
+      "vocab": [
+        {
+          "id": "w-he",
+          "hanzi": "喝",
+          "pinyin": "hē",
+          "tones": [1],
+          "meaning": "to drink",
+          "audio": "/audio/hsk1/w-he.mp3",
+          "example": {
+            "hanzi": "你想喝什么？",
+            "pinyin": "Nǐ xiǎng hē shénme?",
+            "meaning": "What would you like to drink?",
+            "audio": "/audio/hsk1/s-he.mp3"
+          }
+        },
+        {
+          "id": "w-chi",
+          "hanzi": "吃",
+          "pinyin": "chī",
+          "tones": [1],
+          "meaning": "to eat",
+          "audio": "/audio/hsk1/w-chi.mp3",
+          "example": {
+            "hanzi": "我们去吃饭吧。",
+            "pinyin": "Wǒmen qù chīfàn ba.",
+            "meaning": "Let's go eat.",
+            "audio": "/audio/hsk1/s-chi.mp3"
+          }
+        },
+        {
+          "id": "w-cha",
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "tones": [2],
+          "meaning": "tea",
+          "audio": "/audio/hsk1/w-cha.mp3",
+          "example": {
+            "hanzi": "我喜欢喝热茶。",
+            "pinyin": "Wǒ xǐhuan hē rè chá.",
+            "meaning": "I like drinking hot tea.",
+            "audio": "/audio/hsk1/s-cha.mp3"
+          }
+        },
+        {
+          "id": "w-shui",
+          "hanzi": "水",
+          "pinyin": "shuǐ",
+          "tones": [3],
+          "meaning": "water",
+          "audio": "/audio/hsk1/w-shui.mp3",
+          "example": {
+            "hanzi": "请给我一杯水。",
+            "pinyin": "Qǐng gěi wǒ yì bēi shuǐ.",
+            "meaning": "Please give me a cup of water.",
+            "audio": "/audio/hsk1/s-shui.mp3"
+          }
+        },
+        {
+          "id": "w-kafei",
+          "hanzi": "咖啡",
+          "pinyin": "kā fēi",
+          "tones": [1, 1],
+          "meaning": "coffee",
+          "audio": "/audio/hsk1/w-kafei.mp3",
+          "example": {
+            "hanzi": "我要一杯冰咖啡。",
+            "pinyin": "Wǒ yào yì bēi bīng kāfēi.",
+            "meaning": "I'd like an iced coffee.",
+            "audio": "/audio/hsk1/s-kafei.mp3"
+          }
+        },
+        {
+          "id": "w-mifan",
+          "hanzi": "米饭",
+          "pinyin": "mǐ fàn",
+          "tones": [3, 4],
+          "meaning": "cooked rice",
+          "audio": "/audio/hsk1/w-mifan.mp3",
+          "example": {
+            "hanzi": "今天我想吃米饭。",
+            "pinyin": "Jīntiān wǒ xiǎng chī mǐfàn.",
+            "meaning": "Today I want to eat rice.",
+            "audio": "/audio/hsk1/s-mifan.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p-u3-he",
+          "template": "我想喝 [Drink]。",
+          "pinyin": "Wǒ xiǎng hē [Drink].",
+          "meaning": "I would like to drink [Drink].",
+          "swaps": ["水", "茶", "咖啡"]
+        },
+        {
+          "id": "p-u3-chi",
+          "template": "我想吃 [Food]。",
+          "pinyin": "Wǒ xiǎng chī [Food].",
+          "meaning": "I would like to eat [Food].",
+          "swaps": ["米饭", "面条", "饺子"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "你好，你想喝什么？",
+          "pinyin": "Nǐ hǎo, nǐ xiǎng hē shénme?",
+          "meaning": "Hello, what would you like to drink?",
+          "audio": "/audio/hsk1/d-u3-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "我要一杯冰咖啡，谢谢。",
+          "pinyin": "Wǒ yào yì bēi bīng kāfēi, xièxie.",
+          "meaning": "I'll have an iced coffee, thank you.",
+          "audio": "/audio/hsk1/d-u3-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "还要别的吗？",
+          "pinyin": "Hái yào biéde ma?",
+          "meaning": "Anything else?",
+          "audio": "/audio/hsk1/d-u3-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "不要了，再来一杯水就好。",
+          "pinyin": "Bú yào le, zài lái yì bēi shuǐ jiù hǎo.",
+          "meaning": "No thanks, just a cup of water as well.",
+          "audio": "/audio/hsk1/d-u3-4.mp3"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u4",
+      "title": "Getting Around",
+      "description": "Ask directions, take a ride, and find common places.",
+      "vocab": [
+        {
+          "id": "w-qu",
+          "hanzi": "去",
+          "pinyin": "qù",
+          "tones": [4],
+          "meaning": "to go",
+          "audio": "/audio/hsk1/w-qu.mp3",
+          "example": {
+            "hanzi": "你去哪儿？",
+            "pinyin": "Nǐ qù nǎr?",
+            "meaning": "Where are you going?",
+            "audio": "/audio/hsk1/s-qu.mp3"
+          }
+        },
+        {
+          "id": "w-nali",
+          "hanzi": "哪里",
+          "pinyin": "nǎ lǐ",
+          "tones": [3, 3],
+          "meaning": "where",
+          "audio": "/audio/hsk1/w-nali.mp3",
+          "example": {
+            "hanzi": "地铁站在哪里？",
+            "pinyin": "Dìtiězhàn zài nǎlǐ?",
+            "meaning": "Where is the subway station?",
+            "audio": "/audio/hsk1/s-nali.mp3"
+          }
+        },
+        {
+          "id": "w-ditie",
+          "hanzi": "地铁",
+          "pinyin": "dì tiě",
+          "tones": [4, 3],
+          "meaning": "subway / metro",
+          "audio": "/audio/hsk1/w-ditie.mp3",
+          "example": {
+            "hanzi": "我坐地铁去公司。",
+            "pinyin": "Wǒ zuò dìtiě qù gōngsī.",
+            "meaning": "I take the subway to the office.",
+            "audio": "/audio/hsk1/s-ditie.mp3"
+          }
+        },
+        {
+          "id": "w-dache",
+          "hanzi": "打车",
+          "pinyin": "dǎ chē",
+          "tones": [3, 1],
+          "meaning": "to take a taxi / ride-hailing",
+          "audio": "/audio/hsk1/w-dache.mp3",
+          "example": {
+            "hanzi": "我们打车去吧。",
+            "pinyin": "Wǒmen dǎchē qù ba.",
+            "meaning": "Let's take a car there.",
+            "audio": "/audio/hsk1/s-dache.mp3"
+          }
+        },
+        {
+          "id": "w-zuozhuan",
+          "hanzi": "左转",
+          "pinyin": "zuǒ zhuǎn",
+          "tones": [3, 3],
+          "meaning": "turn left",
+          "audio": "/audio/hsk1/w-zuozhuan.mp3",
+          "example": {
+            "hanzi": "前面路口左转。",
+            "pinyin": "Qiánmiàn lùkǒu zuǒ zhuǎn.",
+            "meaning": "Turn left at the intersection ahead.",
+            "audio": "/audio/hsk1/s-zuozhuan.mp3"
+          }
+        },
+        {
+          "id": "w-youzhuan",
+          "hanzi": "右转",
+          "pinyin": "yòu zhuǎn",
+          "tones": [4, 3],
+          "meaning": "turn right",
+          "audio": "/audio/hsk1/w-youzhuan.mp3",
+          "example": {
+            "hanzi": "往右边右转就到了。",
+            "pinyin": "Wǎng yòubiān yòu zhuǎn jiù dào le.",
+            "meaning": "Turn right and you're there.",
+            "audio": "/audio/hsk1/s-youzhuan.mp3"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "id": "p-u4-qu",
+          "template": "我去 [Place]。",
+          "pinyin": "Wǒ qù [Place].",
+          "meaning": "I am going to [Place].",
+          "swaps": ["地铁站", "公司", "咖啡店"]
+        },
+        {
+          "id": "p-u4-zainali",
+          "template": "[Place] 在哪里？",
+          "pinyin": "[Place] zài nǎlǐ?",
+          "meaning": "Where is [Place]?",
+          "swaps": ["洗手间", "地铁站", "酒店"]
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "你好，请问地铁站在哪里？",
+          "pinyin": "Nǐ hǎo, qǐngwèn dìtiězhàn zài nǎlǐ?",
+          "meaning": "Hello, excuse me, where is the subway station?",
+          "audio": "/audio/hsk1/d-u4-1.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "一直往前走，然后左转。",
+          "pinyin": "Yìzhí wǎng qián zǒu, ránhòu zuǒ zhuǎn.",
+          "meaning": "Walk straight ahead, then turn left.",
+          "audio": "/audio/hsk1/d-u4-2.mp3"
+        },
+        {
+          "speaker": "A",
+          "voice": "female",
+          "hanzi": "远不远？",
+          "pinyin": "Yuǎn bù yuǎn?",
+          "meaning": "Is it far?",
+          "audio": "/audio/hsk1/d-u4-3.mp3"
+        },
+        {
+          "speaker": "B",
+          "voice": "male",
+          "hanzi": "不远，走五分钟就到了。",
+          "pinyin": "Bù yuǎn, zǒu wǔ fēnzhōng jiù dào le.",
+          "meaning": "Not far, it's about a five-minute walk.",
+          "audio": "/audio/hsk1/d-u4-4.mp3"
+        }
+      ]
+    }
+  ]
+}

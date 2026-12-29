@@ -6,6 +6,7 @@ import {
   TONE_LEGEND,
 } from '../data/mockLevels';
 import type { AppSettings } from '../data/types';
+import { getCurriculumLevel } from '../data/curriculum';
 import { ProgressRing } from '../components/ProgressRing';
 import { ToneText } from '../components/ToneText';
 
@@ -16,6 +17,7 @@ interface LearnPageProps {
 
 export function LearnPage({ settings, onSelectLevel }: LearnPageProps) {
   const currentLevel = HSK_LEVELS.find((l) => l.level === settings.activeLevel) ?? HSK_LEVELS[0];
+  const levelCurriculum = getCurriculumLevel(currentLevel.level);
   const progress =
     currentLevel.totalUnits > 0 ? currentLevel.completedUnits / currentLevel.totalUnits : 0;
 
@@ -71,7 +73,7 @@ export function LearnPage({ settings, onSelectLevel }: LearnPageProps) {
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-[var(--accent-soft)] text-[var(--accent)] cursor-default shrink-0"
         >
           <Play className="w-4 h-4 fill-current" />
-          <span>{currentLevel.available ? 'Phase 2 Curriculum Next' : 'Coming Soon'}</span>
+          <span>{currentLevel.available ? 'Audio Ready · Phase 3 Player Next' : 'Coming Soon'}</span>
         </button>
       </section>
 
@@ -101,7 +103,12 @@ export function LearnPage({ settings, onSelectLevel }: LearnPageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {HSK1_UNIT_PREVIEWS.map((unit) => (
+            {HSK1_UNIT_PREVIEWS.map((unit) => {
+              const realUnit = levelCurriculum?.units.find((u) => u.id === unit.id);
+              const metaLabel = realUnit
+                ? `${realUnit.vocab.length} words · ${realUnit.patterns.length} patterns · ${realUnit.dialogue.length}-line dialogue`
+                : 'Listen · Pattern · Dialogue · Check';
+              return (
               <article
                 key={unit.id}
                 className="surface-card rounded-3xl p-5 flex flex-col justify-between gap-4 transition-colors"
@@ -142,14 +149,15 @@ export function LearnPage({ settings, onSelectLevel }: LearnPageProps) {
                 <div className="flex items-center justify-between pt-3 border-t border-[var(--border-subtle)]">
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
                     <Mic className="w-3.5 h-3.5" />
-                    Listen · Pattern · Dialogue · Check
+                    {metaLabel}
                   </span>
                   <span className="text-xs font-medium tabular-nums text-[var(--text-secondary)]">
                     {unit.stepsCompleted}/{unit.totalSteps}
                   </span>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </section>
       ) : (

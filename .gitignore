@@ -16,3 +16,9 @@ npm-debug.log*
 
 # OS files
 .DS_Store
+
+# Personal local notes (never pushed to GitHub)
+personal-notes/
+
+# Local Python virtual environment
+.venv/
