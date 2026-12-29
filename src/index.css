@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #F7F7F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #EFEFEB;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --border-subtle: rgba(24, 24, 27, 0.08);
+  --border-strong: rgba(24, 24, 27, 0.14);
+  --accent: #0F9D8A;
+  --accent-hover: #0C8272;
+  --accent-soft: rgba(15, 157, 138, 0.10);
+  --accent-contrast: #FFFFFF;
+
+  /* Mandarin Tone Colors (Light Mode) */
+  --tone-1: #DC4C46; /* Coral Red — 1st tone (ā) */
+  --tone-2: #169B62; /* Emerald Green — 2nd tone (á) */
+  --tone-3: #2589C8; /* Sky Blue — 3rd tone (ǎ) */
+  --tone-4: #7C5CE0; /* Violet / Indigo — 4th tone (à) */
+  --tone-5: #71717A; /* Muted Gray — Neutral tone (a) */
+}
+
+.dark {
+  --bg-canvas: #0E1113;
+  --bg-surface: #171B1F;
+  --bg-surface-muted: #1F252B;
+  --text-primary: #F2F4F5;
+  --text-secondary: #A1A9B3;
+  --text-muted: #7B8591;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --accent: #2DD4BF;
+  --accent-hover: #5EEAD4;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-contrast: #08201C;
+
+  /* Mandarin Tone Colors (Dark Mode) */
+  --tone-1: #F87171; /* Coral Red — 1st tone (ā) */
+  --tone-2: #34D399; /* Emerald Green — 2nd tone (á) */
+  --tone-3: #38BDF8; /* Sky Blue — 3rd tone (ǎ) */
+  --tone-4: #A78BFA; /* Violet / Indigo — 4th tone (à) */
+  --tone-5: #9CA3AF; /* Muted Gray — Neutral tone (a) */
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms ease, color 200ms ease;
+    overscroll-behavior-y: none;
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+}
+
+.hanzi {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Heiti SC", "Microsoft YaHei", sans-serif;
+}
+
+.tone-1 { color: var(--tone-1); }
+.tone-2 { color: var(--tone-2); }
+.tone-3 { color: var(--tone-3); }
+.tone-4 { color: var(--tone-4); }
+.tone-5,
+.tone-0 { color: var(--tone-5); }
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.dark .surface-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* iOS safe-area helpers */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+/* Hide scrollbars cleanly on horizontal pill selectors */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
