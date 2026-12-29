@@ -1,10 +1,18 @@
 import { useEffect, useState } from 'react';
-import type { AppSettings, NavTab } from './data/types';
-import { loadSettings, saveSettings } from './services/storage';
+import type { AppSettings, CurriculumUnit, NavTab } from './data/types';
+import {
+  loadCompletedUnits,
+  loadSettings,
+  saveCompletedUnits,
+  saveSettings,
+} from './services/storage';
+import { enqueueVocabItems } from './services/srs';
+import { audioService } from './services/audio';
 import { BottomTabBar, SidebarNav } from './components/Navigation';
 import { YuLogo } from './components/YuLogo';
 import { OfflineBanner } from './components/OfflineBanner';
 import { LearnPage } from './pages/LearnPage';
+import { LessonPlayer } from './pages/LessonPlayer';
 import { GamesPage } from './pages/GamesPage';
 import { TutorPage } from './pages/TutorPage';
 import { ReviewPage } from './pages/ReviewPage';
@@ -12,12 +20,13 @@ import { SettingsPage } from './pages/SettingsPage';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('learn');
+  const [activeUnit, setActiveUnit] = useState<CurriculumUnit | null>(null);
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
+  const [completedUnitIds, setCompletedUnitIds] = useState<string[]>(() => loadCompletedUnits());
   const [isOnline, setIsOnline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   );
 
-  // Sync theme with documentElement.classList ('dark')
   useEffect(() => {
     const root = document.documentElement;
     const media = window.matchMedia('(prefers-color-scheme: dark)');
@@ -33,12 +42,10 @@ export function App() {
     return () => media.removeEventListener('change', applyTheme);
   }, [settings.theme]);
 
-  // Persist settings changes
   useEffect(() => {
     saveSettings(settings);
   }, [settings]);
 
-  // Track online / offline connectivity
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
@@ -54,9 +61,25 @@ export function App() {
     setSettings((prev) => ({ ...prev, ...patch }));
   };
 
+  const handleSelectTab = (tab: NavTab) => {
+    audioService.stop();
+    setActiveUnit(null);
+    setActiveTab(tab);
+  };
+
+  const handleCompleteUnit = (unit: CurriculumUnit) => {
+    enqueueVocabItems(unit.vocab);
+    setCompletedUnitIds((prev) => {
+      if (prev.includes(unit.id)) return prev;
+      const next = [...prev, unit.id];
+      saveCompletedUnits(next);
+      return next;
+    });
+  };
+
   return (
     <div className="min-h-screen flex bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <SidebarNav activeTab={activeTab} onSelectTab={setActiveTab} isOnline={isOnline} />
+      <SidebarNav activeTab={activeTab} onSelectTab={handleSelectTab} isOnline={isOnline} />
 
       <div className="flex-1 flex flex-col min-w-0">
         {/* Compact Mobile Header (iPhone) */}
@@ -79,18 +102,28 @@ export function App() {
         <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 md:pb-10 space-y-5">
           {!isOnline && activeTab !== 'tutor' && <OfflineBanner compact />}
 
-          {activeTab === 'learn' && (
-            <LearnPage
-              settings={settings}
-              onSelectLevel={(level) => handleUpdateSettings({ activeLevel: level })}
-            />
-          )}
-          {activeTab === 'games' && <GamesPage />}
+          {activeTab === 'learn' &&
+            (activeUnit ? (
+              <LessonPlayer
+                unit={activeUnit}
+                settings={settings}
+                onExit={() => setActiveUnit(null)}
+                onComplete={handleCompleteUnit}
+              />
+            ) : (
+              <LearnPage
+                settings={settings}
+                completedUnitIds={completedUnitIds}
+                onSelectLevel={(level) => handleUpdateSettings({ activeLevel: level })}
+                onStartUnit={(unit) => setActiveUnit(unit)}
+              />
+            ))}
+          {activeTab === 'games' && <GamesPage settings={settings} />}
           {activeTab === 'tutor' && (
             <TutorPage
               settings={settings}
               isOnline={isOnline}
-              onOpenSettings={() => setActiveTab('settings')}
+              onOpenSettings={() => handleSelectTab('settings')}
             />
           )}
           {activeTab === 'review' && <ReviewPage settings={settings} />}
@@ -100,7 +133,7 @@ export function App() {
         </main>
       </div>
 
-      <BottomTabBar activeTab={activeTab} onSelectTab={setActiveTab} />
+      <BottomTabBar activeTab={activeTab} onSelectTab={handleSelectTab} />
     </div>
   );
 }

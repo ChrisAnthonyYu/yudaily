@@ -1,25 +1,41 @@
-import { Clock, Mic, Play, Sparkles } from 'lucide-react';
+import { CheckCircle2, Clock, Mic, Play, Sparkles } from 'lucide-react';
 import {
   HSK_LEVELS,
   HSK1_UNIT_PREVIEWS,
   LESSON_FLOW_STEPS,
   TONE_LEGEND,
 } from '../data/mockLevels';
-import type { AppSettings } from '../data/types';
+import type { AppSettings, CurriculumUnit } from '../data/types';
 import { getCurriculumLevel } from '../data/curriculum';
 import { ProgressRing } from '../components/ProgressRing';
 import { ToneText } from '../components/ToneText';
 
 interface LearnPageProps {
   settings: AppSettings;
+  completedUnitIds: string[];
   onSelectLevel: (level: number) => void;
+  onStartUnit: (unit: CurriculumUnit) => void;
 }
 
-export function LearnPage({ settings, onSelectLevel }: LearnPageProps) {
+export function LearnPage({
+  settings,
+  completedUnitIds,
+  onSelectLevel,
+  onStartUnit,
+}: LearnPageProps) {
   const currentLevel = HSK_LEVELS.find((l) => l.level === settings.activeLevel) ?? HSK_LEVELS[0];
   const levelCurriculum = getCurriculumLevel(currentLevel.level);
-  const progress =
-    currentLevel.totalUnits > 0 ? currentLevel.completedUnits / currentLevel.totalUnits : 0;
+
+  const completedInLevel = levelCurriculum
+    ? levelCurriculum.units.filter((u) => completedUnitIds.includes(u.id)).length
+    : 0;
+  const totalInLevel = levelCurriculum?.units.length ?? currentLevel.totalUnits;
+  const progress = totalInLevel > 0 ? completedInLevel / totalInLevel : 0;
+
+  const nextUnit =
+    levelCurriculum?.units.find((u) => !completedUnitIds.includes(u.id)) ??
+    levelCurriculum?.units[0] ??
+    null;
 
   return (
     <div className="space-y-6">
@@ -54,26 +70,36 @@ export function LearnPage({ settings, onSelectLevel }: LearnPageProps) {
             label={`${Math.round(progress * 100)}%`}
           />
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
-                {currentLevel.label} — {currentLevel.subtitle}
-              </h1>
-            </div>
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+              {currentLevel.label} — {currentLevel.subtitle}
+            </h1>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              {currentLevel.completedUnits} of {currentLevel.totalUnits} topic units · ~
-              {currentLevel.estimatedMinutes} min total · Speaking-first Putonghua
+              {completedInLevel} of {totalInLevel} topic units · ~{currentLevel.estimatedMinutes}{' '}
+              min total · Speaking-first Putonghua
             </p>
           </div>
         </div>
 
         <button
           type="button"
-          disabled
-          title="Interactive lessons arrive in Phase 3"
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-[var(--accent-soft)] text-[var(--accent)] cursor-default shrink-0"
+          disabled={!nextUnit}
+          onClick={() => nextUnit && onStartUnit(nextUnit)}
+          className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold shrink-0 transition-opacity ${
+            nextUnit
+              ? 'bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-90 cursor-pointer'
+              : 'bg-[var(--accent-soft)] text-[var(--accent)] cursor-default'
+          }`}
         >
           <Play className="w-4 h-4 fill-current" />
-          <span>{currentLevel.available ? 'Audio Ready · Phase 3 Player Next' : 'Coming Soon'}</span>
+          <span>
+            {nextUnit
+              ? completedInLevel === 0
+                ? 'Start Unit 1'
+                : completedInLevel === totalInLevel
+                  ? 'Review Again'
+                  : `Continue: ${nextUnit.title}`
+              : 'Coming Soon'}
+          </span>
         </button>
       </section>
 
@@ -92,70 +118,79 @@ export function LearnPage({ settings, onSelectLevel }: LearnPageProps) {
         </section>
       )}
 
-      {/* Topic Units Grid (two columns on iPad / desktop) */}
+      {/* Topic Units Grid */}
       {currentLevel.level === 1 ? (
         <section className="space-y-3">
           <div className="flex items-center justify-between px-1">
             <h2 className="text-sm font-semibold text-[var(--text-primary)] tracking-tight">
               Starter Topic Units
             </h2>
-            <span className="text-xs text-[var(--text-muted)]">4 units · Simplified (zh-CN)</span>
+            <span className="text-xs text-[var(--text-muted)]">Tap any unit to start</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {HSK1_UNIT_PREVIEWS.map((unit) => {
               const realUnit = levelCurriculum?.units.find((u) => u.id === unit.id);
+              const isCompleted = completedUnitIds.includes(unit.id);
               const metaLabel = realUnit
                 ? `${realUnit.vocab.length} words · ${realUnit.patterns.length} patterns · ${realUnit.dialogue.length}-line dialogue`
                 : 'Listen · Pattern · Dialogue · Check';
+
               return (
-              <article
-                key={unit.id}
-                className="surface-card rounded-3xl p-5 flex flex-col justify-between gap-4 transition-colors"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
-                        Unit {unit.order}
-                      </span>
-                      <span className="text-[var(--text-muted)]">·</span>
-                      <span className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)]">
-                        <Clock className="w-3.5 h-3.5" />
-                        {unit.durationLabel}
-                      </span>
+                <button
+                  key={unit.id}
+                  type="button"
+                  onClick={() => realUnit && onStartUnit(realUnit)}
+                  className="surface-card rounded-3xl p-5 flex flex-col justify-between gap-4 text-left transition-all hover:border-[var(--accent)] cursor-pointer"
+                >
+                  <div className="flex items-start justify-between gap-4 w-full">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                          Unit {unit.order}
+                        </span>
+                        <span className="text-[var(--text-muted)]">·</span>
+                        <span className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)]">
+                          <Clock className="w-3.5 h-3.5" />
+                          {unit.durationLabel}
+                        </span>
+                      </div>
+                      <h3 className="text-[17px] font-semibold text-[var(--text-primary)]">
+                        {unit.title}
+                      </h3>
+                      <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                        {unit.description}
+                      </p>
                     </div>
-                    <h3 className="text-[17px] font-semibold text-[var(--text-primary)]">
-                      {unit.title}
-                    </h3>
-                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                      {unit.description}
-                    </p>
+
+                    <div className="shrink-0 rounded-2xl bg-[var(--bg-surface-muted)] px-3.5 py-2.5 text-center">
+                      <ToneText
+                        hanzi={unit.hanziTag}
+                        pinyin={unit.pinyinTag}
+                        tones={unit.tagTones}
+                        showToneColors={settings.showToneColors}
+                        showPinyin={settings.showPinyin}
+                        hanziClassName="text-xl font-semibold text-[var(--text-primary)]"
+                        pinyinClassName="text-[11px] justify-center w-full"
+                      />
+                    </div>
                   </div>
 
-                  <div className="shrink-0 rounded-2xl bg-[var(--bg-surface-muted)] px-3.5 py-2.5 text-center">
-                    <ToneText
-                      hanzi={unit.hanziTag}
-                      pinyin={unit.pinyinTag}
-                      tones={unit.tagTones}
-                      showToneColors={settings.showToneColors}
-                      showPinyin={settings.showPinyin}
-                      hanziClassName="text-xl font-semibold text-[var(--text-primary)]"
-                      pinyinClassName="text-[11px] justify-center w-full"
-                    />
+                  <div className="flex items-center justify-between pt-3 border-t border-[var(--border-subtle)] w-full">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
+                      <Mic className="w-3.5 h-3.5" />
+                      {metaLabel}
+                    </span>
+                    {isCompleted ? (
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)]">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        Done
+                      </span>
+                    ) : (
+                      <span className="text-xs font-semibold text-[var(--accent)]">Start →</span>
+                    )}
                   </div>
-                </div>
-
-                <div className="flex items-center justify-between pt-3 border-t border-[var(--border-subtle)]">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
-                    <Mic className="w-3.5 h-3.5" />
-                    {metaLabel}
-                  </span>
-                  <span className="text-xs font-medium tabular-nums text-[var(--text-secondary)]">
-                    {unit.stepsCompleted}/{unit.totalSteps}
-                  </span>
-                </div>
-              </article>
+                </button>
               );
             })}
           </div>
@@ -168,18 +203,20 @@ export function LearnPage({ settings, onSelectLevel }: LearnPageProps) {
           </h2>
           <p className="text-sm text-[var(--text-secondary)] max-w-md mx-auto">
             YǔDaily is built on a shared HSK 1–9 JSON schema. {currentLevel.label} unlocks in Phase
-            5 by adding <code className="text-xs px-1.5 py-0.5 rounded bg-[var(--bg-surface-muted)]">hsk{currentLevel.level}.json</code> and running the audio script.
+            5 by adding{' '}
+            <code className="text-xs px-1.5 py-0.5 rounded bg-[var(--bg-surface-muted)]">
+              hsk{currentLevel.level}.json
+            </code>{' '}
+            and running the audio script.
           </p>
         </section>
       )}
 
       {/* 5–7 Minute Speaking-First Flow */}
       <section className="surface-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-[var(--text-primary)] tracking-tight">
-            Every Lesson: 5–7 Minute Speaking-First Flow
-          </h2>
-        </div>
+        <h2 className="text-sm font-semibold text-[var(--text-primary)] tracking-tight">
+          Every Lesson: 5–7 Minute Speaking-First Flow
+        </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {LESSON_FLOW_STEPS.map((item) => (
             <div
